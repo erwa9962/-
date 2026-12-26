@@ -233,9 +233,14 @@ def send_email(subject: str, html_body: str, text_body: str, cfg: dict) -> None:
     if security == "ssl":
         with smtplib.SMTP_SSL(e["smtp_host"], e["smtp_port"], timeout=30) as smtp: smtp.login(e["username"], e["password"]); smtp.send_message(msg)
     else:
-        smtp_cm = (_SocksSMTP(e["proxy_host"], e["proxy_port"], timeout=30) if e.get("proxy_host") and e.get("proxy_port") else smtplib.SMTP(timeout=30))
+        if e.get("proxy_host") and e.get("proxy_port"):
+            smtp_cm = _SocksSMTP(e["proxy_host"], e["proxy_port"], timeout=30)
+        else:
+            smtp_cm = smtplib.SMTP(e["smtp_host"], e["smtp_port"], timeout=30)
         with smtp_cm as smtp:
-            if not getattr(smtp, "sock", None): smtp.connect(e["smtp_host"], e["smtp_port"])
+            if not getattr(smtp, "sock", None):
+                smtp._host = e["smtp_host"]
+                smtp.connect(e["smtp_host"], e["smtp_port"])
             if security == "starttls": smtp.starttls()
             smtp.login(e["username"], e["password"]); smtp.send_message(msg)
 
