@@ -5,6 +5,8 @@ import argparse
 import html
 import json
 import os
+import socket
+import struct
 import smtplib
 import sys
 from email.message import EmailMessage
@@ -191,6 +193,35 @@ def render_text(records: list[dict], as_of: str) -> str:
     return "\n".join(lines)
 
 
+def _socks5_socket(proxy_host: str, proxy_port: int, target_host: str, target_port: int, timeout: int = 30) -> socket.socket:
+    """Open a no-auth SOCKS5 tunnel (for local Clash/Mihomo smoke tests only)."""
+    sock = socket.create_connection((proxy_host, proxy_port), timeout=timeout)
+    try:
+        sock.settimeout(timeout); sock.sendall(b"\x05\x01\x00")
+        if sock.recv(2) != b"\x05\x00": raise RuntimeError("SOCKS5 proxy rejected no-auth handshake")
+        host = target_host.encode("idna")
+        sock.sendall(b"\x05\x01\x00\x03" + bytes([len(host)]) + host + struct.pack("!H", target_port))
+        head = sock.recv(4)
+        if len(head) < 4 or head[0] != 5 or head[1] != 0:
+            raise RuntimeError("SOCKS5 CONNECT failed")
+        if head[3] == 1: sock.recv(4 + 2)
+        elif head[3] == 3:
+            n = sock.recv(1)[0]; sock.recv(n + 2)
+        elif head[3] == 4: sock.recv(16 + 2)
+        return sock
+    except Exception:
+        sock.close(); raise
+
+
+class _SocksSMTP(smtplib.SMTP):
+    def __init__(self, proxy_host: str, proxy_port: int, timeout: int = 30):
+        self._proxy_host, self._proxy_port = proxy_host, proxy_port
+        super().__init__(timeout=timeout)
+
+    def _get_socket(self, host, port, timeout):
+        return _socks5_socket(self._proxy_host, self._proxy_port, host, port, int(timeout or 30))
+
+
 def send_email(subject: str, html_body: str, text_body: str, cfg: dict) -> None:
     e = email_settings(cfg)
     missing = [k for k in ["smtp_host", "username", "password", "sender"] if not e.get(k)] + ([] if e.get("recipients") else ["recipients"])
@@ -202,7 +233,9 @@ def send_email(subject: str, html_body: str, text_body: str, cfg: dict) -> None:
     if security == "ssl":
         with smtplib.SMTP_SSL(e["smtp_host"], e["smtp_port"], timeout=30) as smtp: smtp.login(e["username"], e["password"]); smtp.send_message(msg)
     else:
-        with smtplib.SMTP(e["smtp_host"], e["smtp_port"], timeout=30) as smtp:
+        smtp_cm = (_SocksSMTP(e["proxy_host"], e["proxy_port"], timeout=30) if e.get("proxy_host") and e.get("proxy_port") else smtplib.SMTP(timeout=30))
+        with smtp_cm as smtp:
+            if not getattr(smtp, "sock", None): smtp.connect(e["smtp_host"], e["smtp_port"])
             if security == "starttls": smtp.starttls()
             smtp.login(e["username"], e["password"]); smtp.send_message(msg)
 

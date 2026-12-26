@@ -36,6 +36,9 @@ def email_settings(cfg: dict[str, Any]) -> dict[str, Any]:
     e["security"] = os.getenv("SMTP_SECURITY", e.get("security", "ssl")).lower()
     e["username"] = os.getenv("SMTP_USERNAME", "")
     e["password"] = os.getenv("SMTP_PASSWORD", "")
+    e["proxy_host"] = os.getenv("SMTP_PROXY_HOST", "")
+    e["proxy_port"] = int(os.getenv("SMTP_PROXY_PORT", "0") or 0)
+    e["proxy_auth"] = os.getenv("SMTP_PROXY_AUTH", "none").lower()
     e["sender"] = os.getenv("SMTP_SENDER", e.get("sender") or e["username"])
     env_to = os.getenv("MONITOR_RECIPIENTS", "")
     if env_to:
