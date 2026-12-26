@@ -28,7 +28,7 @@
       "id": "csi300", "name": "沪深300", "code": "000300", "market": "A股",
       "source": "danjuan", "dj_code": "SH000300", "tri_code": "H00300", "role": "active",
       "metric": "pe", "metric_label": "PE-TTM", "direction": "low_cheap", "mode": "raw",
-      "buy": 10.329462, "sell": 14.8114,
+      "buy": 10.3294625, "sell": 14.8114,
       "rule_label": "PE-TTM≤10.3295买 / ≥14.8114卖", "champion_family": "PE原始阈值",
       "note": "R完整格雷厄姆数规则收益几乎并列；时间外超额不稳固。"
     },
@@ -36,7 +36,7 @@
       "id": "star50", "name": "科创50", "code": "000688", "market": "A股",
       "source": "danjuan", "dj_code": "SH000688", "tri_code": "000688CNY01", "role": "research",
       "metric": "pb", "metric_label": "PB", "direction": "low_cheap", "mode": "raw",
-      "buy": 2.9537, "sell": 9.61654,
+      "buy": 2.9537, "sell": 9.616539999999999,
       "rule_label": "PB≤2.9537买 / ≥9.6165卖", "champion_family": "PB原始阈值",
       "note": "历史不足10年，冠军为样本最低PB买、最高PB卖，仅1次交易，极不稳健。"
     },
@@ -60,7 +60,7 @@
       "id": "consumer", "name": "中证主要消费", "code": "000932", "market": "A股",
       "source": "danjuan", "dj_code": "SH000932", "tri_code": "H00932", "role": "active",
       "metric": "graham_index", "metric_label": "格雷厄姆指数GI", "direction": "high_cheap", "mode": "raw",
-      "buy": 1.125202643, "sell": 0.720225143,
+      "buy": 1.125202643031267, "sell": 0.7202251429351166,
       "rule_label": "GI≥1.1252买 / ≤0.7202卖（数值越高越有吸引力）", "champion_family": "GI原始阈值",
       "note": "全样本收益依赖2021年顶部退出；样本外与基准几乎相同，最大回撤较深。"
     },
@@ -68,7 +68,7 @@
       "id": "healthcare", "name": "中证全指医药", "code": "000991", "market": "A股",
       "source": "danjuan", "dj_code": "SH000991", "tri_code": "H00991", "role": "active",
       "metric": "graham_multiple", "metric_label": "R=点位/格雷厄姆数", "direction": "low_cheap", "mode": "raw",
-      "buy": 1.765211119, "sell": 4.594567398,
+      "buy": 1.7652111186053805, "sell": 4.594567397699157,
       "rule_label": "R≤1.7652买 / ≥4.5946卖", "champion_family": "格雷厄姆数倍数R",
       "note": "买入线很接近2024年低点，阈值仍有敏感性。"
     }
