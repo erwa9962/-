@@ -16,16 +16,17 @@ powershell -ExecutionPolicy Bypass -File scripts/run_monitor.ps1 -DryRun -Offlin
 
 ## 配置邮箱
 
-云端正式配置已写入 `.github/workflows/daily-valuation-monitor.yml`：Gmail `smtp.gmail.com:587`、STARTTLS，收件地址 `1614281553@qq.com`。不要把这些秘密写进仓库。
+云端正式配置已写入 `.github/workflows/daily-valuation-monitor.yml`：Gmail `smtp.gmail.com:587`、STARTTLS。收件地址放在 GitHub Secret 中，不写进仓库，避免仓库公开时泄露个人邮箱。
 
-在 GitHub 仓库 `Settings → Secrets and variables → Actions → Repository secrets` 添加两个 Secret：
+在 GitHub 仓库 `Settings → Secrets and variables → Actions → Repository secrets` 添加三个 Secret：
 
 - `GMAIL_USERNAME`：完整的 Gmail 发件地址。
 - `GMAIL_APP_PASSWORD`：Google 账号开启两步验证后生成的16位应用专用密码，不是 Google 登录密码。
+- `MONITOR_RECIPIENTS`：收件邮箱；多个地址用英文逗号分隔。
 
 工作流把这两个 Secret 映射到程序读取的 `SMTP_USERNAME` 和 `SMTP_PASSWORD`。Secret 内容不会出现在日志中。
 
-本地调试可复制 `config/email.example.env` 为项目根目录的 `.env.monitor`。该文件已被 `.gitignore` 忽略；Gmail 对应 `SMTP_HOST=smtp.gmail.com`、`SMTP_PORT=587`、`SMTP_SECURITY=starttls`、`SMTP_SENDER` 为完整 Gmail 地址、`MONITOR_RECIPIENTS=1614281553@qq.com`。
+本地调试可复制 `config/email.example.env` 为项目根目录的 `.env.monitor`。该文件已被 `.gitignore` 忽略；Gmail 对应 `SMTP_HOST=smtp.gmail.com`、`SMTP_PORT=587`、`SMTP_SECURITY=starttls`、`SMTP_SENDER` 为完整 Gmail 地址、`MONITOR_RECIPIENTS` 为你的收件地址。
 
 ## 手动正式发送
 

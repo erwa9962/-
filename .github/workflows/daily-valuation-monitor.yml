@@ -50,7 +50,7 @@ jobs:
           SMTP_USERNAME: ${{ secrets.GMAIL_USERNAME }}
           SMTP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           SMTP_SENDER: ${{ secrets.GMAIL_USERNAME }}
-          MONITOR_RECIPIENTS: "1614281553@qq.com"
+          MONITOR_RECIPIENTS: ${{ secrets.MONITOR_RECIPIENTS }}
         shell: bash
         run: |
           args=()
