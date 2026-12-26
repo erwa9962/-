@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / "analysis"))
 import graham_backtest as gb  # noqa: E402
 import multi_index_graham as mg  # noqa: E402
 import extended_indices_graham as ex  # noqa: E402
+import new_four_indices as nf  # noqa: E402
 
 
 MONITOR = ROOT / "data" / "monitor"
@@ -39,7 +40,7 @@ def atomic_write(path: Path, text: str) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp"); tmp.write_text(text, encoding="utf-8"); os.replace(tmp, path)
 
 
-def _bond_yield_for(date: pd.Timestamp, fallback: float) -> float:
+def _bond_yield_for(date: pd.Timestamp, fallback: float, field: str = "EMM00166466") -> float:
     path = CACHE / "cn_bond_recent.json"
     if not path.exists():
         return fallback
@@ -47,7 +48,7 @@ def _bond_yield_for(date: pd.Timestamp, fallback: float) -> float:
         rows = json.loads(path.read_text(encoding="utf-8"))["rows"]
         pairs = []
         for r in rows:
-            y = pd.to_numeric(r.get("EMM00166466"), errors="coerce")
+            y = pd.to_numeric(r.get(field), errors="coerce")
             if pd.notna(y) and y > 0:
                 pairs.append((pd.to_datetime(str(r.get("SOLAR_DATE"))[:10]), float(y)))
         eligible = [(d, y) for d, y in pairs if d <= date]
@@ -72,7 +73,7 @@ def _recompute_feature_row(val: pd.DataFrame, idx: int) -> None:
     val.loc[idx, "history_count"] = idx + 1
 
 
-def _attach_current(val: pd.DataFrame, current_path: Path) -> pd.DataFrame:
+def _attach_current(val: pd.DataFrame, current_path: Path, bond_field: str = "EMM00166466") -> pd.DataFrame:
     """Append today's Danjuan snapshot to the weekly research series in memory."""
     if not current_path.exists():
         return val
@@ -92,7 +93,7 @@ def _attach_current(val: pd.DataFrame, current_path: Path) -> pd.DataFrame:
     else:
         idx = len(val)
         new = {c: np.nan for c in val.columns if c != "date"}
-        new.update({"date": ts, "close": float(val["close"].iloc[-1]), "cn_10y": _bond_yield_for(ts, float(val["cn_10y"].iloc[-1]))})
+        new.update({"date": ts, "close": float(val["close"].iloc[-1]), "cn_10y": _bond_yield_for(ts, float(val["cn_10y"].iloc[-1]), bond_field)})
         val.loc[idx, "date"] = ts
         for c, v in new.items():
             if c != "date": val.loc[idx, c] = v
@@ -100,7 +101,8 @@ def _attach_current(val: pd.DataFrame, current_path: Path) -> pd.DataFrame:
     val = val.sort_values("date").drop_duplicates("date", keep="last").reset_index(drop=True)
     idx = len(val) - 1
     val.loc[idx, "date"] = pd.Timestamp(ts); val.loc[idx, "pe"] = pe; val.loc[idx, "pb"] = pb
-    if pd.isna(val.loc[idx, "cn_10y"]): val.loc[idx, "cn_10y"] = _bond_yield_for(ts, 1.55)
+    if pd.isna(val.loc[idx, "cn_10y"]): val.loc[idx, "cn_10y"] = _bond_yield_for(ts, 1.55, bond_field)
+    elif bond_field != "EMM00166466": val.loc[idx, "cn_10y"] = _bond_yield_for(ts, float(val.loc[idx, "cn_10y"]), bond_field)
     if pd.isna(val.loc[idx, "close"]): val.loc[idx, "close"] = float(val.loc[idx - 1, "close"])
     _recompute_feature_row(val, idx)
     return val
@@ -111,10 +113,12 @@ def load_index(key: str, offline: bool = False) -> tuple[pd.DataFrame, pd.DataFr
         _, px, val = gb.load_market_data("total")
     elif key == "hktech":
         _, px, val = ex.load_hktech()
+    elif key in {"dividend_lowvol", "consumer_leaders", "sp500", "nasdaq100"}:
+        px, val, _ = nf.load({"dividend_lowvol": "lowvol", "consumer_leaders": "consumption"}.get(key, key))
     else:
         _, px, val = mg.load_index(key)
-    if key != "hktech":
-        val = _attach_current(val, CACHE / f"{key}_current.json")
+    if key not in {"hktech", "consumer_leaders"}:
+        val = _attach_current(val, CACHE / f"{key}_current.json", "EMG00001310" if key in {"sp500", "nasdaq100"} else "EMM00166466")
     return px, val
 
 
@@ -299,8 +303,9 @@ def main(argv: list[str] | None = None) -> int:
     prefix = cfg["email"].get("subject_prefix", "[价投监测]")
     subject = f"{prefix} {as_of} 收盘估值监测 | " + ("、".join(f"{r['name']}新{'买' if r['event']=='BUY' else '卖'}信号" for r in new) if new else "无新跨线信号")
     send_email(subject, html_body, text_body, cfg)
-    for r in records:
-        state.setdefault("indices", {})[r["id"]] = {"state": r["state"], "as_of": r["as_of"], "last_event": r["event"], "metric": r["metric"], "value": r["value"]}
+    # Snapshot only currently configured indices; removed watchlist entries do
+    # not linger in the persisted state file.
+    state["indices"] = {r["id"]: {"state": r["state"], "as_of": r["as_of"], "last_event": r["event"], "metric": r["metric"], "value": r["value"]} for r in records}
     state["last_sent_as_of"] = as_of; state["updated_at"] = pd.Timestamp.now(tz="Asia/Shanghai").isoformat()
     atomic_write(STATE_PATH, json.dumps(state, ensure_ascii=False, indent=2)); print("Email sent and state updated."); return 0
 

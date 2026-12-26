@@ -49,20 +49,36 @@
       "note": "估值历史仅约5.1年且来自第三方；阈值敏感。"
     },
     {
-      "id": "dividend", "name": "中证红利", "code": "000922", "market": "A股",
-      "source": "danjuan", "dj_code": "SH000922", "tri_code": "H00922", "role": "hold_preferred",
-      "metric": "pb", "metric_label": "PB历史分位", "direction": "low_cheap", "mode": "percentile",
-      "buy": 35.0, "sell": 57.5,
-      "rule_label": "战术观察：PB扩展历史分位≤35%买 / ≥57.5%卖", "champion_family": "PB历史分位",
-      "note": "没有任何择时规则跑赢长期持有全收益；战术信号仅供回撤管理研究，长期持有优先。"
+      "id": "dividend_lowvol", "name": "中证红利低波动", "code": "H30269", "market": "A股",
+      "source": "danjuan", "dj_code": "CSIH30269", "tri_code": "H20269", "role": "active",
+      "metric": "graham_index", "metric_label": "格雷厄姆指数GI", "direction": "high_cheap", "mode": "raw",
+      "buy": 6.819549891279321, "sell": 6.553240305762132,
+      "rule_label": "GI≥6.8195买 / ≤6.5532卖（数值越高越有吸引力）", "champion_family": "GI原始阈值",
+      "note": "十年周度回测中GI总利润与盈利次数均靠前；买卖阈值很接近，属于频繁小波段规则，历史结果不代表未来。"
     },
     {
-      "id": "consumer", "name": "中证主要消费", "code": "000932", "market": "A股",
-      "source": "danjuan", "dj_code": "SH000932", "tri_code": "H00932", "role": "active",
+      "id": "consumer_leaders", "name": "中证消费龙头", "code": "931068", "market": "A股",
+      "source": "xushilu", "dj_code": "931068", "tri_code": "H21068", "role": "active",
       "metric": "graham_index", "metric_label": "格雷厄姆指数GI", "direction": "high_cheap", "mode": "raw",
-      "buy": 1.125202643031267, "sell": 0.7202251429351166,
-      "rule_label": "GI≥1.1252买 / ≤0.7202卖（数值越高越有吸引力）", "champion_family": "GI原始阈值",
-      "note": "全样本收益依赖2021年顶部退出；样本外与基准几乎相同，最大回撤较深。"
+      "buy": 2.971220761330917, "sell": 2.882124797565917,
+      "rule_label": "GI≥2.9712买 / ≤2.8821卖（数值越高越有吸引力）", "champion_family": "GI原始阈值",
+      "note": "公开估值历史仅约5.1年，买卖阈值很接近；样本短，不能当作长期稳定规律。"
+    },
+    {
+      "id": "sp500", "name": "标普500", "code": "SP500", "market": "美股",
+      "source": "danjuan_us", "dj_code": "SP500", "tri_code": "INX-TR-PROXY", "role": "active",
+      "metric": "graham_multiple", "metric_label": "R=点位/格雷厄姆数", "direction": "low_cheap", "mode": "raw",
+      "buy": 1.738355211756274, "sell": 2.8820812026496867,
+      "rule_label": "R≤1.7384买 / ≥2.8821卖", "champion_family": "格雷厄姆数倍数R",
+      "note": "约10年周度数据；回报用价格指数加当前股息率固定应计近似，GI使用美国10年期国债收益率。"
+    },
+    {
+      "id": "nasdaq100", "name": "纳斯达克100", "code": "NDX", "market": "美股",
+      "source": "danjuan_us", "dj_code": "NDX", "tri_code": "NDX-TR-PROXY", "role": "research",
+      "metric": "pb", "metric_label": "PB", "direction": "low_cheap", "mode": "raw",
+      "buy": 4.05, "sell": 10.6117,
+      "rule_label": "PB≤4.05买 / ≥10.6117卖", "champion_family": "PB原始阈值",
+      "note": "约10年周度数据，最优PB规则只有1次交易；回报为价格指数加固定股息应计近似，过拟合风险高。"
     },
     {
       "id": "healthcare", "name": "中证全指医药", "code": "000991", "market": "A股",

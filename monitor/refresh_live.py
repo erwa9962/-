@@ -45,7 +45,8 @@ def refresh_danjuan(index: dict) -> dict:
     referer = "https://danjuanfunds.com/dj-valuation-table-detail/" + code
     metrics = ["pe", "pb", "roe"]
     for metric in metrics:
-        url = f"https://danjuanfunds.com/djapi/index_eva/{metric}_history/{code}?day=all"
+        # US index history endpoints require a non-empty extra query parameter.
+        url = f"https://danjuanfunds.com/djapi/index_eva/{metric}_history/{code}?day=all&type={metric}"
         payload = json.loads(http_bytes(url, referer).decode("utf-8"))
         prop = f"index_eva_{metric}_growths"
         rows = (payload.get("data") or {}).get(prop)
@@ -85,14 +86,28 @@ def refresh_bond() -> dict:
     if not rows or not any(r.get("EMM00166466") is not None for r in rows):
         raise RuntimeError("Eastmoney bond-yield payload invalid")
     atomic_write(CACHE / "cn_bond_recent.json", json.dumps({"retrieved_at": datetime.now(timezone.utc).isoformat(), "rows": rows}, ensure_ascii=False, separators=(",", ":")))
+    # Merge recent observations into the normalized full-history file consumed
+    # by the research loaders. This keeps scheduled future weeks extensible.
+    raw_path = RAW / "eastmoney_cn_bond_yield.json"
+    try:
+        old = json.loads(raw_path.read_text(encoding="utf-8")) if raw_path.exists() else {"rows": []}
+        merged = {str(r.get("date"))[:10]: r for r in old.get("rows", [])}
+        for r in rows:
+            d = str(r.get("SOLAR_DATE", ""))[:10]
+            merged[d] = {"date": d, "cn_10y": r.get("EMM00166466"), "us_10y": r.get("EMG00001310")}
+        old["rows"] = [merged[d] for d in sorted(merged)]
+        old["source"] = "Eastmoney RPTA_WEB_TREASURYYIELD (China and US 10Y)"
+        atomic_write(raw_path, json.dumps(old, ensure_ascii=False, separators=(",", ":")))
+    except Exception:
+        pass
     return {"ok": True, "rows": len(rows), "latest_date": str(rows[0].get("SOLAR_DATE", ""))[:10]}
 
 
 def refresh_csi_returns(cache_only: bool = True) -> list[dict]:
     jobs = [
         ("H00300", "csindex_h00300_daily.json"), ("000688CNY01", "csindex_000688cny01_daily.json"),
-        ("931573HKD01", "csindex_931573hkd01_daily.json"), ("H00922", "csindex_h00922_daily.json"),
-        ("H00932", "csindex_h00932_daily.json"), ("H00991", "csindex_h00991_daily.json"),
+        ("931573HKD01", "csindex_931573hkd01_daily.json"), ("H20269", "csindex_h20269_daily.json"),
+        ("H21068", "csindex_h21068_daily.json"), ("H00991", "csindex_h00991_daily.json"),
     ]
     status = []
     now_local = datetime.now(); today = now_local.strftime("%Y%m%d"); today_iso = now_local.strftime("%Y-%m-%d")
@@ -136,6 +151,20 @@ def refresh_csi_returns(cache_only: bool = True) -> list[dict]:
         status.append({"code": "399606", "ok": True, "last": tail[-1][0]})
     except Exception as exc:
         status.append({"code": "399606", "ok": False, "error": str(exc)[:180]})
+    for code in ["us.INX", "us.NDX"]:
+        try:
+            cache_file = RAW / f"tencent_{code}_daily.json"
+            old = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.exists() else {"rows": [], "fields": ["date", "open", "close", "high", "low", "volume"]}
+            url = "https://web.ifzq.gtimg.cn/appstock/app/kline/kline?" + urlencode({"param": f"{code},day,2016-01-01,{today_iso},1200"})
+            payload = json.loads(http_bytes(url, "https://gu.qq.com/").decode("utf-8").strip())
+            tail = payload["data"][code]["day"]
+            if not tail: raise RuntimeError("empty Tencent tail")
+            merged = {r[0]: r for r in old.get("rows", [])}; merged.update({r[0]: r for r in tail})
+            out = {"source": "Tencent Finance public K-line endpoint", "retrieved_at": datetime.now(timezone.utc).isoformat(), "code": code, "fields": ["date", "open", "close", "high", "low", "volume"], "rows": [merged[d] for d in sorted(merged)]}
+            atomic_write(cache_file, json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+            status.append({"code": code, "ok": True, "last": tail[-1][0]})
+        except Exception as exc:
+            status.append({"code": code, "ok": False, "error": str(exc)[:180]})
     return status
 
 

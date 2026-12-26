@@ -85,6 +85,7 @@ def fetch_cn_bond_yield(start: str = "2015-01-01") -> Path:
                 "date": str(r.get("SOLAR_DATE", ""))[:10],
                 "cn_2y": r.get("EMM00588704"), "cn_5y": r.get("EMM00166462"),
                 "cn_10y": r.get("EMM00166466"), "cn_30y": r.get("EMM00166469"),
+                "us_10y": r.get("EMG00001310"), "us_2y": r.get("EMG00001306"),
             })
         oldest = min(str(r.get("SOLAR_DATE", ""))[:10] for r in data)
         print(f"Bond page {page}: {len(data)} rows, oldest={oldest}, total={len(rows)}")
