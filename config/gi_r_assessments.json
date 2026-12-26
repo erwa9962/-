@@ -1,0 +1,33 @@
+{
+  "methodology": "与主日报相同数据源的历史回测中，各指标总利润最高的规则；红利使用最佳扩展历史分位规则。阈值均为历史样本内优化，仅作估值刻度。",
+  "indices": {
+    "chinext": {
+      "graham_index": {"metric_label": "GI 格雷厄姆指数", "mode": "raw", "direction": "high_cheap", "buy": 2.0, "sell": 1.05, "hist_cagr": 0.0972788010248442, "hist_mdd": -0.2899917862561468, "wins": 1, "round_trips": 2},
+      "graham_multiple": {"metric_label": "R 价格/格雷厄姆数", "mode": "raw", "direction": "low_cheap", "buy": 2.0, "sell": 4.05, "hist_cagr": 0.1567855534637499, "hist_mdd": -0.2899917862561469, "wins": 2, "round_trips": 2}
+    },
+    "csi300": {
+      "graham_index": {"metric_label": "GI 格雷厄姆指数", "mode": "raw", "direction": "high_cheap", "buy": 2.9992715877012803, "sell": 1.796218092688544, "hist_cagr": 0.0907878486142332, "hist_mdd": -0.2657577186422893, "wins": 2, "round_trips": 2},
+      "graham_multiple": {"metric_label": "R 价格/格雷厄姆数", "mode": "raw", "direction": "low_cheap", "buy": 0.8268777366080903, "sell": 0.9355697586675904, "hist_cagr": 0.0943398907331429, "hist_mdd": -0.2240927074469485, "wins": 5, "round_trips": 5}
+    },
+    "star50": {
+      "graham_index": {"metric_label": "GI 格雷厄姆指数", "mode": "raw", "direction": "high_cheap", "buy": 1.0532335436034126, "sell": 0.2337342064064176, "hist_cagr": 0.1327830504065152, "hist_mdd": -0.4443302269931413, "wins": 1, "round_trips": 2},
+      "graham_multiple": {"metric_label": "R 价格/格雷厄姆数", "mode": "raw", "direction": "low_cheap", "buy": 2.254091078412267, "sell": 9.9324694252666, "hist_cagr": 0.1759051424843007, "hist_mdd": -0.2158942287113878, "wins": 1, "round_trips": 1}
+    },
+    "hktech": {
+      "graham_index": {"metric_label": "GI 格雷厄姆指数", "mode": "raw", "direction": "high_cheap", "buy": 2.70351581703494, "sell": 1.9894897866673864, "hist_cagr": 0.1222582507994651, "hist_mdd": -0.1909440660873889, "wins": 2, "round_trips": 3},
+      "graham_multiple": {"metric_label": "R 价格/格雷厄姆数", "mode": "raw", "direction": "low_cheap", "buy": 1.707842707061332, "sell": 2.0928724391249647, "hist_cagr": 0.2280469850801878, "hist_mdd": -0.2654178755883105, "wins": 4, "round_trips": 5}
+    },
+    "dividend": {
+      "graham_index": {"metric_label": "GI 历史吸引力分位", "mode": "percentile", "direction": "high_cheap", "buy": 72.5, "sell": 50.0, "hist_cagr": 0.0757479830566552, "hist_mdd": -0.2052622322834697, "wins": 2, "round_trips": 2},
+      "graham_multiple": {"metric_label": "R 历史低估值分位", "mode": "percentile", "direction": "low_cheap", "buy": 45.0, "sell": 67.5, "hist_cagr": 0.077062888897587, "hist_mdd": -0.2052622322834697, "wins": 2, "round_trips": 2}
+    },
+    "consumer": {
+      "graham_index": {"metric_label": "GI 格雷厄姆指数", "mode": "raw", "direction": "high_cheap", "buy": 1.125202643031267, "sell": 0.7202251429351166, "hist_cagr": 0.1773556029952803, "hist_mdd": -0.4527597313073028, "wins": 2, "round_trips": 3},
+      "graham_multiple": {"metric_label": "R 价格/格雷厄姆数", "mode": "raw", "direction": "low_cheap", "buy": 2.068614019740432, "sell": 4.613643604546765, "hist_cagr": 0.1531787623005416, "hist_mdd": -0.3519165393036283, "wins": 2, "round_trips": 2}
+    },
+    "healthcare": {
+      "graham_index": {"metric_label": "GI 格雷厄姆指数", "mode": "raw", "direction": "high_cheap", "buy": 1.2502579787001715, "sell": 0.4650416601721041, "hist_cagr": 0.0693574102007892, "hist_mdd": -0.4080161001163563, "wins": 1, "round_trips": 2},
+      "graham_multiple": {"metric_label": "R 价格/格雷厄姆数", "mode": "raw", "direction": "low_cheap", "buy": 1.7652111186053805, "sell": 4.594567397699157, "hist_cagr": 0.1070831611085845, "hist_mdd": -0.2681397214911449, "wins": 2, "round_trips": 2}
+    }
+  }
+}

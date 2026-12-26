@@ -30,6 +30,7 @@ MONITOR = ROOT / "data" / "monitor"
 CACHE = MONITOR / "cache"
 REPORTS = ROOT / "reports" / "monitor"
 STATE_PATH = ROOT / "state" / "monitor_state.json"
+ASSESSMENTS_PATH = ROOT / "config" / "gi_r_assessments.json"
 METRICS = ["pe", "pb", "graham_multiple", "graham_index"]
 
 
@@ -132,6 +133,25 @@ def analyze(index: dict, px: pd.DataFrame, val: pd.DataFrame, cfg: dict, previou
     curve, blotter = gb.daily_curve(px, val, targets)
     model = gb.metrics(curve, blotter)
     probability = forward_frequencies(val, px, index["metric"], direction, cfg["probability"])
+    assessments = []
+    rules_for_assessments = json.loads(ASSESSMENTS_PATH.read_text(encoding="utf-8"))["indices"][index["id"]]
+    for metric_key in ["graham_index", "graham_multiple"]:
+        a = rules_for_assessments[metric_key]; mode_a = a["mode"]
+        rule_a = gb.Rule("GI/R补充评估", metric_key, a["direction"], float(a["buy"]), float(a["sell"]), mode_a, 52 if mode_a == "percentile" else 0)
+        targets_a = gb.targets_for(val, rule_a); state_a = int(targets_a[-1])
+        value_a = float(row[metric_key + ("_pct" if mode_a == "percentile" else "")])
+        buy_a, sell_a = float(a["buy"]), float(a["sell"])
+        if a["direction"] == "low_cheap":
+            progress_a = (value_a - buy_a) / (sell_a - buy_a) * 100.0
+            zone_a = "buy" if value_a <= buy_a else "sell" if value_a >= sell_a else "middle"
+        else:
+            progress_a = (buy_a - value_a) / (buy_a - sell_a) * 100.0
+            zone_a = "buy" if value_a >= buy_a else "sell" if value_a <= sell_a else "middle"
+        assessments.append({"metric": metric_key, "label": a["metric_label"], "value": value_a, "buy": buy_a, "sell": sell_a,
+                            "mode": mode_a, "direction": a["direction"], "progress_pct": progress_a, "zone": zone_a,
+                            "zone_label": {"buy": "买入区", "sell": "卖出区", "middle": "中间观察区"}[zone_a],
+                            "state": str(state_a), "state_label": "持仓" if state_a else "空仓",
+                            "hist_cagr": a["hist_cagr"], "hist_mdd": a["hist_mdd"], "wins": a["wins"], "round_trips": a["round_trips"]})
     event = "INITIAL" if previous_state is None else "BUY" if previous_state == "0" and state == 1 else "SELL" if previous_state == "1" and state == 0 else "NONE"
     return {
         "id": index["id"], "name": index["name"], "code": index["code"], "market": index["market"], "role": index["role"],
@@ -144,7 +164,7 @@ def analyze(index: dict, px: pd.DataFrame, val: pd.DataFrame, cfg: dict, previou
         "value_above_buy": value > buy, "event": event, "probability": probability,
         "model_history": {"round_trips": model["round_trips"], "wins": model["wins"], "win_rate": model["win_rate"],
                           "backtest_cagr": model["cagr"], "backtest_max_drawdown": model["max_drawdown"], "exposure": model["calendar_exposure"]},
-        "note": index["note"],
+        "assessments": assessments, "note": index["note"],
     }
 
 
@@ -171,6 +191,11 @@ def render_html(records: list[dict], cfg: dict, as_of: str) -> str:
         h.append(f"<div class='grid'><div class='box'><span>{html.escape(r['metric_label'])}现值</span><b>{r['value']:.4f}</b></div><div class='box'><span>买入线</span><b>{r['buy']:.4f}</b></div><div class='box'><span>卖出线</span><b>{r['sell']:.4f}</b></div><div class='box'><span>区间位置</span><b>{r['progress_pct']:.1f}%</b></div></div>")
         h.append(f"<div class='bar'><i style='width:{barw:.1f}%'></i></div><div class='small'>0%=买入线，100%=卖出线；负数表示比买入线更便宜，&gt;100%表示比卖出线更贵。当前值{relation}买入线约 {r['distance_buy_pct']:.1f}%，距卖出线约 {r['distance_sell_pct']:.1f}%。</div>")
         h.append(f"<div class='small' style='margin:8px 0'>PE-TTM <b>{r['pe']:.2f}</b>　·　PB <b>{r['pb']:.2f}</b>　·　R <b>{r['r']:.3f}</b>　·　GI <b>{r['gi']:.3f}</b>　·　隐含ROE <b>{r['roe_implied_pct']:.2f}%</b></div>")
+        h.append("<div style='margin-top:12px'><b>GI / R 补充评估</b><div class='small' style='margin:3px 0 5px'>使用与主日报同一数据源的回测最优阈值；0%=买入线，100%=卖出线，负值比买线更便宜，&gt;100%比卖线更贵。</div><table><thead><tr><th>评估指标</th><th>现值</th><th>买入线 / 卖出线</th><th>当前评估</th><th>规则状态</th><th>区间位置</th><th>同源历史回测</th></tr></thead><tbody>")
+        for a in r["assessments"]:
+            abadge = "buy" if a["zone"] == "buy" else "sell" if a["zone"] == "sell" else "middle"
+            h.append(f"<tr><td><b>{html.escape(a['label'])}</b></td><td><b>{a['value']:.4f}</b></td><td>{a['buy']:.4f} / {a['sell']:.4f}</td><td><span class='badge {abadge}'>{a['zone_label']}</span></td><td>{a['state_label']}</td><td><b>{a['progress_pct']:.1f}%</b></td><td>年化{_pct(a['hist_cagr'])} · 回撤{_pct(a['hist_mdd'])} · {a['wins']}/{a['round_trips']}盈利</td></tr>")
+        h.append("</tbody></table></div>")
         h.append("<table><thead><tr><th>若现在买入并持有</th><th>历史同估值档上涨</th><th>下跌</th><th>持平</th><th>样本数</th><th>中位净收益</th><th>经验置信度</th></tr></thead><tbody>")
         for z in r["probability"]["horizons"]:
             h.append(f"<tr><td>{html.escape(z['label'])}<br><span class='small'>{z['sessions']}个交易日</span></td><td><b>{_pct(z['p_up'])}</b></td><td>{_pct(z['p_down'])}</td><td>{_pct(z['p_flat'])}</td><td>{z['n']}</td><td>{_pct(z['median_net_return'])}</td><td>{z['confidence']}</td></tr>")
@@ -187,6 +212,8 @@ def render_text(records: list[dict], as_of: str) -> str:
     lines = [f"价值投资估值监测日报｜估值数据截至 {as_of}", ""]
     for r in records:
         lines.append(f"{r['name']}({r['code']})｜{r['state_label']}｜{r['zone_label']}｜{r['metric_label']}={r['value']:.4f}｜买线{r['buy']:.4f} 卖线{r['sell']:.4f}｜区间位置{r['progress_pct']:.1f}%")
+        for a in r["assessments"]:
+            lines.append(f"  {a['label']}：现值{a['value']:.4f}｜买线{a['buy']:.4f} 卖线{a['sell']:.4f}｜{a['zone_label']}｜规则{a['state_label']}｜区间位置{a['progress_pct']:.1f}%｜同源回测年化{_pct(a['hist_cagr'])}、回撤{_pct(a['hist_mdd'])}、{a['wins']}/{a['round_trips']}笔盈利")
         hs = r["probability"]["horizons"]
         lines.append("  " + "；".join(f"{h['label']}上涨{_pct(h['p_up'])}/下跌{_pct(h['p_down'])}/n={h['n']}" for h in hs))
     lines += ["", "仅为历史统计与模型监测，不构成投资建议。详见HTML版。"]
