@@ -1,4 +1,5 @@
 .deps/
+.deps-ak/
 __pycache__/
 *.pyc
 .venv/
