@@ -1,0 +1,69 @@
+{
+  "split": {
+    "train": [
+      "2016-12-27",
+      "2022-12-30"
+    ],
+    "test": [
+      "2023-01-03",
+      "2026-12-25"
+    ]
+  },
+  "train_selected": {
+    "rule_idx": 7448,
+    "family": "PB only (raw)",
+    "metric": "pb",
+    "direction": "low_cheap",
+    "mode": "raw",
+    "buy": 3.35,
+    "sell": 9.2,
+    "min_obs": 0,
+    "train_multiple": 2.7110581501580984,
+    "train_orders": 2,
+    "test_multiple": 1.3435983248330252,
+    "test_orders": 2,
+    "full_multiple": 3.642573189077341
+  },
+  "family_robustness": {
+    "Graham Number multiple (raw)": {
+      "train_median": 1.3437735574476564,
+      "test_median": 1.2951258932619822,
+      "test_share_beating_cash": 0.8369450317124736
+    },
+    "Graham Number percentile": {
+      "train_median": 1.054008818270837,
+      "test_median": 1.101277455485509,
+      "test_share_beating_cash": 0.6293929712460063
+    },
+    "Graham index (raw)": {
+      "train_median": 1.0,
+      "test_median": 1.3435983248330252,
+      "test_share_beating_cash": 0.903562945368171
+    },
+    "Graham index percentile": {
+      "train_median": 1.1481372935938825,
+      "test_median": 0.9786528649901597,
+      "test_share_beating_cash": 0.0
+    },
+    "PB only (raw)": {
+      "train_median": 1.4632402854940254,
+      "test_median": 1.3598436697246064,
+      "test_share_beating_cash": 0.9025974025974026
+    },
+    "PB percentile": {
+      "train_median": 1.0364516488297006,
+      "test_median": 1.197783844118506,
+      "test_share_beating_cash": 0.8785942492012779
+    },
+    "PE percentile": {
+      "train_median": 1.2393743536951185,
+      "test_median": 1.1454348431495596,
+      "test_share_beating_cash": 0.5750798722044729
+    },
+    "PE-TTM only (raw)": {
+      "train_median": 1.2955434572512874,
+      "test_median": 1.0905359442201852,
+      "test_share_beating_cash": 0.6822660098522167
+    }
+  }
+}

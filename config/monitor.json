@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "timezone": "Asia/Shanghai",
+  "schedule": {"weekdays": [1, 2, 3, 4, 5], "time": "18:30"},
+  "email": {
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 587,
+    "security": "starttls",
+    "sender": "",
+    "recipients": ["1614281553@qq.com"],
+    "subject_prefix": "[价投监测]"
+  },
+  "probability": {
+    "horizons": [{"sessions": 126, "label": "约6个月"}, {"sessions": 252, "label": "约1年"}],
+    "buckets": 10,
+    "round_trip_cost": 0.001
+  },
+  "indices": [
+    {
+      "id": "chinext", "name": "创业板指", "code": "399006", "market": "A股",
+      "source": "danjuan", "dj_code": "SZ399006", "tri_code": "399606", "role": "active",
+      "metric": "pb", "metric_label": "PB", "direction": "low_cheap", "mode": "raw",
+      "buy": 3.30, "sell": 7.00,
+      "rule_label": "PB≤3.30买 / ≥7.00卖", "champion_family": "PB原始阈值",
+      "note": "全样本收益最高；只有2次完整交易，阈值事后优化。"
+    },
+    {
+      "id": "csi300", "name": "沪深300", "code": "000300", "market": "A股",
+      "source": "danjuan", "dj_code": "SH000300", "tri_code": "H00300", "role": "active",
+      "metric": "pe", "metric_label": "PE-TTM", "direction": "low_cheap", "mode": "raw",
+      "buy": 10.329462, "sell": 14.8114,
+      "rule_label": "PE-TTM≤10.3295买 / ≥14.8114卖", "champion_family": "PE原始阈值",
+      "note": "R完整格雷厄姆数规则收益几乎并列；时间外超额不稳固。"
+    },
+    {
+      "id": "star50", "name": "科创50", "code": "000688", "market": "A股",
+      "source": "danjuan", "dj_code": "SH000688", "tri_code": "000688CNY01", "role": "research",
+      "metric": "pb", "metric_label": "PB", "direction": "low_cheap", "mode": "raw",
+      "buy": 2.9537, "sell": 9.61654,
+      "rule_label": "PB≤2.9537买 / ≥9.6165卖", "champion_family": "PB原始阈值",
+      "note": "历史不足10年，冠军为样本最低PB买、最高PB卖，仅1次交易，极不稳健。"
+    },
+    {
+      "id": "hktech", "name": "中证港股通科技", "code": "931573", "market": "港股",
+      "source": "xushilu", "dj_code": "931573", "tri_code": "931573HKD01", "role": "active",
+      "metric": "pb", "metric_label": "PB", "direction": "low_cheap", "mode": "raw",
+      "buy": 2.5228, "sell": 3.70,
+      "rule_label": "PB≤2.5228买 / ≥3.70卖", "champion_family": "PB原始阈值",
+      "note": "估值历史仅约5.1年且来自第三方；阈值敏感。"
+    },
+    {
+      "id": "dividend", "name": "中证红利", "code": "000922", "market": "A股",
+      "source": "danjuan", "dj_code": "SH000922", "tri_code": "H00922", "role": "hold_preferred",
+      "metric": "pb", "metric_label": "PB历史分位", "direction": "low_cheap", "mode": "percentile",
+      "buy": 35.0, "sell": 57.5,
+      "rule_label": "战术观察：PB扩展历史分位≤35%买 / ≥57.5%卖", "champion_family": "PB历史分位",
+      "note": "没有任何择时规则跑赢长期持有全收益；战术信号仅供回撤管理研究，长期持有优先。"
+    },
+    {
+      "id": "consumer", "name": "中证主要消费", "code": "000932", "market": "A股",
+      "source": "danjuan", "dj_code": "SH000932", "tri_code": "H00932", "role": "active",
+      "metric": "graham_index", "metric_label": "格雷厄姆指数GI", "direction": "high_cheap", "mode": "raw",
+      "buy": 1.125202643, "sell": 0.720225143,
+      "rule_label": "GI≥1.1252买 / ≤0.7202卖（数值越高越有吸引力）", "champion_family": "GI原始阈值",
+      "note": "全样本收益依赖2021年顶部退出；样本外与基准几乎相同，最大回撤较深。"
+    },
+    {
+      "id": "healthcare", "name": "中证全指医药", "code": "000991", "market": "A股",
+      "source": "danjuan", "dj_code": "SH000991", "tri_code": "H00991", "role": "active",
+      "metric": "graham_multiple", "metric_label": "R=点位/格雷厄姆数", "direction": "low_cheap", "mode": "raw",
+      "buy": 1.765211119, "sell": 4.594567398,
+      "rule_label": "R≤1.7652买 / ≥4.5946卖", "champion_family": "格雷厄姆数倍数R",
+      "note": "买入线很接近2024年低点，阈值仍有敏感性。"
+    }
+  ]
+}

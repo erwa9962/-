@@ -1,0 +1,65 @@
+# 估值监测自动工作流
+
+工作流每天收盘后更新七个指数的 PE-TTM、PB、R、GI，重放各自的最高收益历史规则，计算当前区间位置，并生成 HTML 邮件。
+
+## 当前监测对象
+
+创业板指、沪深300、科创50、中证港股通科技、中证红利、中证主要消费、中证全指医药。阈值与回测报告一致，但阈值是历史样本内优化结果，存在过拟合风险；邮件不会把历史频率写成保本或收益承诺。
+
+## 先做一次不发信的测试
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run_monitor.ps1 -DryRun -Offline
+```
+
+查看 `reports/monitor/daily_YYYY-MM-DD.html` 和 `reports/monitor/latest.json`。去掉 `-Offline` 会联网刷新。
+
+## 配置邮箱
+
+云端正式配置已写入 `.github/workflows/daily-valuation-monitor.yml`：Gmail `smtp.gmail.com:587`、STARTTLS，收件地址 `1614281553@qq.com`。不要把这些秘密写进仓库。
+
+在 GitHub 仓库 `Settings → Secrets and variables → Actions → Repository secrets` 添加两个 Secret：
+
+- `GMAIL_USERNAME`：完整的 Gmail 发件地址。
+- `GMAIL_APP_PASSWORD`：Google 账号开启两步验证后生成的16位应用专用密码，不是 Google 登录密码。
+
+工作流把这两个 Secret 映射到程序读取的 `SMTP_USERNAME` 和 `SMTP_PASSWORD`。Secret 内容不会出现在日志中。
+
+本地调试可复制 `config/email.example.env` 为项目根目录的 `.env.monitor`。该文件已被 `.gitignore` 忽略；Gmail 对应 `SMTP_HOST=smtp.gmail.com`、`SMTP_PORT=587`、`SMTP_SECURITY=starttls`、`SMTP_SENDER` 为完整 Gmail 地址、`MONITOR_RECIPIENTS=1614281553@qq.com`。
+
+## 手动正式发送
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run_monitor.ps1
+```
+
+脚本默认只在最新估值日为当天时发送；节假日或数据源尚未更新时跳过，避免把旧数据写成今天。`-ForceSend` 可强制发送最新快照，仅用于测试。
+
+## GitHub Actions 云端自动运行
+
+把项目推送到 GitHub 仓库并添加上述两个 Secrets 后，在 `Actions → Daily valuation monitor` 可手动运行。第一次验证建议把 `force_send` 勾成 true，并保持 `dry_run=false`，这样即使最新数据日是周末前一交易日也会发一封测试邮件。成功后仓库会出现一次 `valuation-monitor[bot]` 的状态提交。
+
+定时规则为 `30 10 * * 1-5`（UTC），即北京时间周一至周五18:30。GitHub 托管运行器可能排队延迟数分钟；节假日脚本检测到数据日期未更新会跳过发信。每次运行的 HTML/JSON 报告保留为30天可下载 Artifact。
+
+## 可选：本机 Windows 任务计划
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/install_monitor_task.ps1 -At 18:30
+```
+
+任务名 `ValueInvestDailyMonitor`，周一至周五在 Windows 当前时区运行。本机时区已确认是中国标准时间。日志写入 `logs/monitor.log`。状态文件 `state/monitor_state.json` 只在正式发送成功后更新，因此重复运行不会把持续持仓误报成新的买入信号；第一次正式运行只建立基线。云端与本地不要同时启用，避免重复邮件。
+
+## 概率的含义
+
+邮件使用冠军指标的扩展历史便宜度分位，把每个历史时点只按当时已知数据分为十档，取与当前同档的周度样本，观察次日收盘买入后约126和252个交易日的全收益，并扣除约0.10%双边成本。上涨/下跌是这些重叠历史样本的频率，不是未来概率保证。样本少或集中在单一牛熊阶段时置信度低；科创50、港股通科技和当前处于极端档位的红利尤其应谨慎解读。
+
+## 数据刷新与失败保护
+
+- A股和红利等：蛋卷公开历史 PE/PB/ROE 与最新日度快照。
+- 港股通科技：公开估值页的 PE-TTM/PB 日系列，周度取样回测，最新日值用于日常提醒。
+- 全收益序列：中证指数公司官方接口增量更新，腾讯提供创业板R和交易日历。
+- 每个响应先写临时文件再原子替换；单个源失败时保留上次缓存，日报会显示真实估值日期。
+
+## 重新校准最佳指标
+
+研究脚本 `analysis/*graham*.py` 可重新运行参数网格。当前自动日报只执行已审核并写入配置的规则，不会因为某个月样本内冠军变化就自动把交易阈值改成新值，以免追逐噪声。后续可增加月度只读复核邮件，再由人工决定是否升级配置。

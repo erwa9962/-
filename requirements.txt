@@ -1,0 +1,5 @@
+# Core backtest (the execution runtime also provides these packages)
+pandas>=3.0
+numpy>=2.3
+# Needed only to regenerate the PNG chart
+matplotlib>=3.11

@@ -1,0 +1,133 @@
+{
+  "train": [
+    "2016-12-27",
+    "2022-12-30"
+  ],
+  "test": [
+    "2023-01-03",
+    "2026-12-25"
+  ],
+  "train_weeks": 310,
+  "candidate_count": 2800,
+  "benchmark_train": 1.564236106321159,
+  "benchmark_test": 1.3775040111801595,
+  "train_selected": {
+    "rule_idx": 1241,
+    "family": "Graham index (raw)",
+    "metric": "graham_index",
+    "direction": "high_cheap",
+    "mode": "raw",
+    "buy": 4.381991478001302,
+    "sell": 3.5470590842259595,
+    "train_multiple": 1.8758562652554231,
+    "train_orders": 4,
+    "test_multiple": 1.3667175896629642,
+    "test_orders": 2
+  },
+  "family_best": [
+    {
+      "rule_idx": 1241,
+      "family": "Graham index (raw)",
+      "metric": "graham_index",
+      "direction": "high_cheap",
+      "mode": "raw",
+      "buy": 4.381991478001302,
+      "sell": 3.5470590842259595,
+      "train_multiple": 1.8758562652554231,
+      "train_orders": 4,
+      "test_multiple": 1.3667175896629642,
+      "test_orders": 2
+    },
+    {
+      "rule_idx": 2628,
+      "family": "Graham index percentile",
+      "metric": "graham_index",
+      "direction": "high_cheap",
+      "mode": "percentile",
+      "buy": 72.5,
+      "sell": 50.0,
+      "train_multiple": 1.4947051751516813,
+      "train_orders": 4,
+      "test_multiple": 1.3667175896629642,
+      "test_orders": 2
+    },
+    {
+      "rule_idx": 2174,
+      "family": "PB percentile",
+      "metric": "pb",
+      "direction": "low_cheap",
+      "mode": "percentile",
+      "buy": 5.0,
+      "sell": 55.0,
+      "train_multiple": 1.475743722786062,
+      "train_orders": 2,
+      "test_multiple": 1.2893518637996282,
+      "test_orders": 2
+    },
+    {
+      "rule_idx": 2015,
+      "family": "PE percentile",
+      "metric": "pe",
+      "direction": "low_cheap",
+      "mode": "percentile",
+      "buy": 27.5,
+      "sell": 57.5,
+      "train_multiple": 1.4582785982197097,
+      "train_orders": 6,
+      "test_multiple": 1.1804875072418688,
+      "test_orders": 2
+    },
+    {
+      "rule_idx": 360,
+      "family": "Graham Number multiple (raw)",
+      "metric": "graham_multiple",
+      "direction": "low_cheap",
+      "mode": "raw",
+      "buy": 0.5150567259102183,
+      "sell": 0.6015718083584594,
+      "train_multiple": 1.4263801401871343,
+      "train_orders": 2,
+      "test_multiple": 1.3537557340255728,
+      "test_orders": 2
+    },
+    {
+      "rule_idx": 746,
+      "family": "PE-TTM only (raw)",
+      "metric": "pe",
+      "direction": "low_cheap",
+      "mode": "raw",
+      "buy": 6.858825,
+      "sell": 8.6238,
+      "train_multiple": 1.4263801401871343,
+      "train_orders": 2,
+      "test_multiple": 1.323979527209696,
+      "test_orders": 2
+    },
+    {
+      "rule_idx": 1180,
+      "family": "PB only (raw)",
+      "metric": "pb",
+      "direction": "low_cheap",
+      "mode": "raw",
+      "buy": 0.84992,
+      "sell": 1.03466,
+      "train_multiple": 1.4263801401871343,
+      "train_orders": 2,
+      "test_multiple": 1.3667175896629642,
+      "test_orders": 2
+    },
+    {
+      "rule_idx": 1616,
+      "family": "Graham Number percentile",
+      "metric": "graham_multiple",
+      "direction": "low_cheap",
+      "mode": "percentile",
+      "buy": 15.0,
+      "sell": 55.0,
+      "train_multiple": 1.3808520984401473,
+      "train_orders": 2,
+      "test_multiple": 1.274569032072173,
+      "test_orders": 2
+    }
+  ]
+}

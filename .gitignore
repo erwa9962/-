@@ -1,0 +1,8 @@
+.deps/
+__pycache__/
+*.pyc
+.venv/
+.env.monitor
+data/monitor/
+reports/monitor/
+logs/

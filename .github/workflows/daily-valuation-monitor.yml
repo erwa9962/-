@@ -1,0 +1,82 @@
+name: Daily valuation monitor
+
+on:
+  schedule:
+    # 10:30 UTC = 18:30 Beijing (China has no daylight saving time).
+    - cron: "30 10 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only build the HTML/JSON report; do not send email or change state"
+        required: false
+        type: boolean
+        default: false
+      force_send:
+        description: "Send even when the latest valuation date is not today (use for a manual test)"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-valuation-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-monitor.txt
+
+      - name: Install monitor dependencies
+        run: python -m pip install -r requirements-monitor.txt
+
+      - name: Refresh valuations and deliver daily report
+        env:
+          SMTP_HOST: smtp.gmail.com
+          SMTP_PORT: "587"
+          SMTP_SECURITY: starttls
+          SMTP_USERNAME: ${{ secrets.GMAIL_USERNAME }}
+          SMTP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          SMTP_SENDER: ${{ secrets.GMAIL_USERNAME }}
+          MONITOR_RECIPIENTS: "1614281553@qq.com"
+        shell: bash
+        run: |
+          args=()
+          if [[ "${{ inputs.dry_run || false }}" == "true" ]]; then args+=(--dry-run); fi
+          if [[ "${{ inputs.force_send || false }}" == "true" ]]; then args+=(--force-send); fi
+          python -m monitor.daily_run "${args[@]}"
+
+      - name: Keep report as downloadable artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: valuation-report-${{ github.run_id }}
+          path: reports/monitor/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Persist signal state after successful delivery
+        if: always()
+        shell: bash
+        run: |
+          if [[ -f state/monitor_state.json ]]; then
+            git config user.name "valuation-monitor[bot]"
+            git config user.email "valuation-monitor[bot]@users.noreply.github.com"
+            git add state/monitor_state.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: update valuation monitor state [skip ci]"
+              git push
+            fi
+          fi
