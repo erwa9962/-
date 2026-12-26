@@ -252,7 +252,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv); load_env(); cfg = load_config()
     if not args.offline:
         from . import refresh_live
-        print("Refreshing public valuation snapshots..."); refresh_live.main(["--skip-returns"])
+        print("Refreshing public valuation snapshots and total-return histories..."); refresh_live.main([])
     state = json.loads(STATE_PATH.read_text(encoding="utf-8")) if STATE_PATH.exists() else {"indices": {}}
     records = []
     for index in cfg["indices"]:
