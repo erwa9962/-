@@ -1,0 +1,55 @@
+{
+  "indices": {
+    "chinext": {
+      "state": "0",
+      "as_of": "2026-12-25",
+      "last_event": "INITIAL",
+      "metric": "pb",
+      "value": 3.6463
+    },
+    "csi300": {
+      "state": "0",
+      "as_of": "2026-12-25",
+      "last_event": "INITIAL",
+      "metric": "pe",
+      "value": 13.0995
+    },
+    "star50": {
+      "state": "0",
+      "as_of": "2026-12-25",
+      "last_event": "INITIAL",
+      "metric": "pb",
+      "value": 7.0378
+    },
+    "hktech": {
+      "state": "1",
+      "as_of": "2026-12-25",
+      "last_event": "INITIAL",
+      "metric": "pb",
+      "value": 1.99
+    },
+    "dividend": {
+      "state": "0",
+      "as_of": "2026-12-25",
+      "last_event": "INITIAL",
+      "metric": "pb",
+      "value": 62.7906976744186
+    },
+    "consumer": {
+      "state": "1",
+      "as_of": "2026-12-25",
+      "last_event": "INITIAL",
+      "metric": "graham_index",
+      "value": 2.230647549528804
+    },
+    "healthcare": {
+      "state": "1",
+      "as_of": "2026-12-25",
+      "last_event": "INITIAL",
+      "metric": "graham_multiple",
+      "value": 1.8887645803540472
+    }
+  },
+  "last_sent_as_of": "2026-12-25",
+  "updated_at": "2026-12-26T22:19:30.146689+08:00"
+}
