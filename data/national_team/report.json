@@ -1,0 +1,476 @@
+{
+  "schema_version": 1,
+  "valuation_anchor_date": "2026-12-25",
+  "etf_named_disclosure_date": "2025-12-31",
+  "definitions": {
+    "core": "证金、汇金投资、汇金资管、证金定制资管计划及汇金资管具名单一计划",
+    "broad": "核心+2015年五只历史救市基金+社保/基本养老/诚通/国新直接持股；ETF另含诚通旗下诚通金控、诚旸投资具名份额"
+  },
+  "indices": {
+    "csi300": {
+      "status": "available",
+      "name": "沪深300",
+      "code": "000300",
+      "direct": {
+        "report_date": "2026-09-30",
+        "core_direct_yi": 38088.124563384,
+        "broad_direct_yi": 38928.454803876804,
+        "denominator_est_yi": 254421.7724673315,
+        "core_ratio_pct": 14.970465850470653,
+        "broad_ratio_pct": 15.3007560738047,
+        "core_matched_stocks": 32,
+        "broad_matched_stocks": 116
+      },
+      "direct_peak": {
+        "core": {
+          "report_date": "2025-06-30",
+          "core_direct_yi": 38721.6284882851,
+          "core_ratio_pct": 16.84941312386924,
+          "denominator_est_yi": 229809.95363827367
+        },
+        "broad": {
+          "report_date": "2025-06-30",
+          "broad_direct_yi": 39424.09186698341,
+          "broad_ratio_pct": 17.15508455697174,
+          "denominator_est_yi": 229809.95363827367
+        }
+      },
+      "direct_peak_gap_pp": {
+        "core": -1.8789472733985875,
+        "broad": -1.8543284831670395
+      },
+      "official": {
+        "provider": "CSI",
+        "constituents_as_of": "20261225",
+        "constituent_count": 300,
+        "denominator_anchor_date": "20261225",
+        "official_ffmc_anchor_yuan": 22786922000000.0
+      },
+      "etf": {
+        "status": "named_annual_only",
+        "as_of": "2025-12-31",
+        "core_amount_yi": 9791.740642864195,
+        "broad_amount_yi": 9832.466621276217,
+        "funds": [
+          {
+            "fund_code": "510300",
+            "fund_name": "华泰柏瑞沪深300ETF",
+            "art_code": "AN202603301820868083",
+            "total_shares": 88829587690,
+            "q3_total_shares": 24119587690,
+            "q3_vs_annual_total_shares_pct": -72.84734927041065,
+            "nav": 4.7536,
+            "core_amount_yi": 3494.517477725488,
+            "extra_amount_yi": 8.52795317104
+          },
+          {
+            "fund_code": "510310",
+            "fund_name": "易方达沪深300ETF",
+            "art_code": "AN202603301820873936",
+            "total_shares": 65934431663,
+            "q3_total_shares": 12031903922,
+            "q3_vs_annual_total_shares_pct": -81.75171360618269,
+            "nav": 4.5533,
+            "core_amount_yi": 2556.590778391957,
+            "extra_amount_yi": 6.688954014789001
+          },
+          {
+            "fund_code": "510330",
+            "fund_name": "华夏沪深300ETF",
+            "art_code": "AN202603301820866235",
+            "total_shares": 47424849828,
+            "q3_total_shares": 8507049828,
+            "q3_vs_annual_total_shares_pct": -82.06204161140565,
+            "nav": 4.8214,
+            "core_amount_yi": 2026.3390669311298,
+            "extra_amount_yi": 11.9138288634
+          },
+          {
+            "fund_code": "159919",
+            "fund_name": "嘉实沪深300ETF",
+            "art_code": "AN202603291820838477",
+            "total_shares": 40818816676,
+            "q3_total_shares": 6866316676,
+            "q3_vs_annual_total_shares_pct": -83.17855039625108,
+            "nav": 4.8292,
+            "core_amount_yi": 1714.2933198156202,
+            "extra_amount_yi": 13.595242362792
+          }
+        ]
+      },
+      "etf_current_warning": "已核对2026年三季报：未再披露汇金等具名持有人份额；达到20%披露线的仅有ETF联接基金或无投资者达到20%，不能据此推回汇金当前余额。2025年末份额不纳入当前合计。总份额下降不等于汇金持仓同比例下降。",
+      "last_named_gross_snapshot": {
+        "as_of": "2025-12-31",
+        "denominator_est_yi": 270321.3087000235,
+        "direct_core_yi": 42482.616895833504,
+        "etf_core_yi": 9791.740642864195,
+        "total_core_yi": 52274.3575386977,
+        "core_ratio_pct": 19.33786048539249,
+        "direct_broad_yi": 43350.6303964507,
+        "etf_broad_yi": 9832.466621276217,
+        "total_broad_yi": 53183.09701772692,
+        "broad_ratio_pct": 19.674030609530817
+      }
+    },
+    "chinext": {
+      "status": "available",
+      "name": "创业板指",
+      "code": "399006",
+      "direct": {
+        "report_date": "2026-09-30",
+        "core_direct_yi": 0.0,
+        "broad_direct_yi": 206.5402491239,
+        "denominator_est_yi": 54021.05390960547,
+        "core_ratio_pct": 0.0,
+        "broad_ratio_pct": 0.38233287612179506,
+        "core_matched_stocks": 0,
+        "broad_matched_stocks": 25
+      },
+      "direct_peak": {
+        "core": {
+          "report_date": "2019-12-31",
+          "core_direct_yi": 151.82767503649998,
+          "core_ratio_pct": 0.4900558199101703,
+          "denominator_est_yi": 30981.710423178076
+        },
+        "broad": {
+          "report_date": "2020-06-30",
+          "broad_direct_yi": 425.0741829128,
+          "broad_ratio_pct": 1.0118329357619629,
+          "denominator_est_yi": 42010.31295672314
+        }
+      },
+      "direct_peak_gap_pp": {
+        "core": -0.4900558199101703,
+        "broad": -0.6295000596401679
+      },
+      "official": {
+        "provider": "CNI",
+        "constituents_as_of": "20261130",
+        "constituent_count": 100,
+        "denominator_anchor_date": "20261225",
+        "official_ffmc_anchor_yuan": 3772238815094.91
+      },
+      "etf": {
+        "status": "named_annual_only",
+        "as_of": "2025-12-31",
+        "core_amount_yi": 571.456342225192,
+        "broad_amount_yi": 573.460845553402,
+        "funds": [
+          {
+            "fund_code": "159915",
+            "fund_name": "易方达创业板ETF",
+            "art_code": "AN202603301820871603",
+            "total_shares": 31507123559,
+            "q3_total_shares": 20615471290,
+            "q3_vs_annual_total_shares_pct": -34.568856305160246,
+            "nav": 3.188,
+            "core_amount_yi": 542.59072048728,
+            "extra_amount_yi": 0
+          },
+          {
+            "fund_code": "159977",
+            "fund_name": "天弘创业板ETF",
+            "art_code": "AN202603301820860392",
+            "total_shares": 5165872820,
+            "q3_total_shares": 4077872820,
+            "q3_vs_annual_total_shares_pct": -21.06130053739883,
+            "nav": 1.6642,
+            "core_amount_yi": 7.688810959912,
+            "extra_amount_yi": 0
+          },
+          {
+            "fund_code": "159952",
+            "fund_name": "广发创业板ETF",
+            "art_code": "AN202603291820838636",
+            "total_shares": 7071484929,
+            "q3_total_shares": 6058284929,
+            "q3_vs_annual_total_shares_pct": -14.327966617660316,
+            "nav": 1.941,
+            "core_amount_yi": 21.176810778,
+            "extra_amount_yi": 2.00450332821
+          }
+        ]
+      },
+      "etf_current_warning": "已核对2026年三季报：未再披露汇金等具名持有人份额；达到20%披露线的仅有ETF联接基金或无投资者达到20%，不能据此推回汇金当前余额。2025年末份额不纳入当前合计。总份额下降不等于汇金持仓同比例下降。",
+      "last_named_gross_snapshot": {
+        "as_of": "2025-12-31",
+        "denominator_est_yi": 55190.88987821157,
+        "direct_core_yi": 66.7264154416,
+        "etf_core_yi": 571.456342225192,
+        "total_core_yi": 638.182757666792,
+        "core_ratio_pct": 1.156319021264297,
+        "direct_broad_yi": 248.5775554582,
+        "etf_broad_yi": 573.460845553402,
+        "total_broad_yi": 822.038401011602,
+        "broad_ratio_pct": 1.489445817644134
+      }
+    },
+    "star50": {
+      "status": "available",
+      "name": "科创50",
+      "code": "000688",
+      "direct": {
+        "report_date": "2026-09-30",
+        "core_direct_yi": 0.0,
+        "broad_direct_yi": 61.819471524099995,
+        "denominator_est_yi": 31995.044369522606,
+        "core_ratio_pct": 0.0,
+        "broad_ratio_pct": 0.1932157705741053,
+        "core_matched_stocks": 0,
+        "broad_matched_stocks": 11
+      },
+      "direct_peak": {
+        "core": {
+          "report_date": "2015-03-31",
+          "core_direct_yi": 0.0,
+          "core_ratio_pct": 0.0,
+          "denominator_est_yi": 20911.65702807342
+        },
+        "broad": {
+          "report_date": "2024-12-31",
+          "broad_direct_yi": 78.1093397733,
+          "broad_ratio_pct": 0.37770172448244,
+          "denominator_est_yi": 20680.164984772644
+        }
+      },
+      "direct_peak_gap_pp": {
+        "core": 0.0,
+        "broad": -0.1844859539083347
+      },
+      "official": {
+        "provider": "CSI",
+        "constituents_as_of": "20261225",
+        "constituent_count": 50,
+        "denominator_anchor_date": "20261225",
+        "official_ffmc_anchor_yuan": 2581795000000.0
+      },
+      "etf": {
+        "status": "named_annual_only",
+        "as_of": "2025-12-31",
+        "core_amount_yi": 309.524770789589,
+        "broad_amount_yi": 309.524770789589,
+        "funds": [
+          {
+            "fund_code": "588080",
+            "fund_name": "易方达科创50ETF",
+            "art_code": "AN202603301820873952",
+            "total_shares": 51511628122,
+            "q3_total_shares": 27103628122,
+            "q3_vs_annual_total_shares_pct": -47.38347610017715,
+            "nav": 1.3705,
+            "core_amount_yi": 296.11993944430003,
+            "extra_amount_yi": 0
+          },
+          {
+            "fund_code": "588050",
+            "fund_name": "工银瑞信科创50ETF",
+            "art_code": "AN202603301820867383",
+            "total_shares": 8235241293,
+            "q3_total_shares": 6845241293,
+            "q3_vs_annual_total_shares_pct": -16.878679695536157,
+            "nav": 1.3823,
+            "core_amount_yi": 13.404831345289,
+            "extra_amount_yi": 0
+          }
+        ]
+      },
+      "etf_current_warning": "已核对2026年三季报：未再披露汇金等具名持有人份额；达到20%披露线的仅有ETF联接基金或无投资者达到20%，不能据此推回汇金当前余额。2025年末份额不纳入当前合计。总份额下降不等于汇金持仓同比例下降。",
+      "last_named_gross_snapshot": {
+        "as_of": "2025-12-31",
+        "denominator_est_yi": 28109.44937713629,
+        "direct_core_yi": 0.0,
+        "etf_core_yi": 309.524770789589,
+        "total_core_yi": 309.524770789589,
+        "core_ratio_pct": 1.1011413515675295,
+        "direct_broad_yi": 71.20692178430001,
+        "etf_broad_yi": 309.524770789589,
+        "total_broad_yi": 380.731692573889,
+        "broad_ratio_pct": 1.3544615814622436
+      }
+    },
+    "dividend_lowvol": {
+      "status": "available",
+      "name": "中证红利低波动",
+      "code": "H30269",
+      "direct": {
+        "report_date": "2026-09-30",
+        "core_direct_yi": 11683.357826325799,
+        "broad_direct_yi": 11705.071488127,
+        "denominator_est_yi": 41997.93782653544,
+        "core_ratio_pct": 27.818884523763295,
+        "broad_ratio_pct": 27.8705862570505,
+        "core_matched_stocks": 11,
+        "broad_matched_stocks": 18
+      },
+      "direct_peak": {
+        "core": {
+          "report_date": "2019-06-30",
+          "core_direct_yi": 10765.486308027299,
+          "core_ratio_pct": 34.4213366223653,
+          "denominator_est_yi": 31275.619613889176
+        },
+        "broad": {
+          "report_date": "2019-06-30",
+          "broad_direct_yi": 11119.0055096779,
+          "broad_ratio_pct": 35.551671387958905,
+          "denominator_est_yi": 31275.619613889176
+        }
+      },
+      "direct_peak_gap_pp": {
+        "core": -6.602452098602008,
+        "broad": -7.681085130908404
+      },
+      "official": {
+        "provider": "CSI",
+        "constituents_as_of": "20261225",
+        "constituent_count": 50,
+        "denominator_anchor_date": "20261225",
+        "official_ffmc_anchor_yuan": 4360414000000.0
+      },
+      "etf": {
+        "status": "not_detected_in_checked_reports",
+        "as_of": "2025-12-31",
+        "core_amount_yi": 0.0,
+        "broad_amount_yi": 0.0,
+        "funds": [],
+        "checked_negative_funds": "512890（华泰柏瑞红利低波ETF）"
+      },
+      "etf_current_warning": "已核对2026年三季报：未再披露汇金等具名持有人份额；达到20%披露线的仅有ETF联接基金或无投资者达到20%，不能据此推回汇金当前余额。2025年末份额不纳入当前合计。总份额下降不等于汇金持仓同比例下降。",
+      "last_named_gross_snapshot": {
+        "as_of": "2025-12-31",
+        "denominator_est_yi": 43026.00674390288,
+        "direct_core_yi": 12254.9285953008,
+        "etf_core_yi": 0.0,
+        "total_core_yi": 12254.9285953008,
+        "core_ratio_pct": 28.48260743378752,
+        "direct_broad_yi": 12277.9218051951,
+        "etf_broad_yi": 0.0,
+        "total_broad_yi": 12277.9218051951,
+        "broad_ratio_pct": 28.536047693840366
+      }
+    },
+    "consumer_leaders": {
+      "status": "available",
+      "name": "中证消费龙头",
+      "code": "931068",
+      "direct": {
+        "report_date": "2026-09-30",
+        "core_direct_yi": 247.41801181419999,
+        "broad_direct_yi": 416.86643362769996,
+        "denominator_est_yi": 25409.65764993236,
+        "core_ratio_pct": 0.9737164318499137,
+        "broad_ratio_pct": 1.64058264527153,
+        "core_matched_stocks": 4,
+        "broad_matched_stocks": 25
+      },
+      "direct_peak": {
+        "core": {
+          "report_date": "2018-06-30",
+          "core_direct_yi": 793.5040799123999,
+          "core_ratio_pct": 2.9142283614452293,
+          "denominator_est_yi": 27228.61702982274
+        },
+        "broad": {
+          "report_date": "2017-06-30",
+          "broad_direct_yi": 885.1896092551,
+          "broad_ratio_pct": 3.7509616581442358,
+          "denominator_est_yi": 23599.004466844963
+        }
+      },
+      "direct_peak_gap_pp": {
+        "core": -1.9405119295953157,
+        "broad": -2.1103790128727056
+      },
+      "official": {
+        "provider": "CSI",
+        "constituents_as_of": "20261225",
+        "constituent_count": 50,
+        "denominator_anchor_date": "20261225",
+        "official_ffmc_anchor_yuan": 2902085000000.0
+      },
+      "etf": {
+        "status": "not_detected_in_checked_reports",
+        "as_of": "2025-12-31",
+        "core_amount_yi": 0.0,
+        "broad_amount_yi": 0.0,
+        "funds": [],
+        "checked_negative_funds": "516130（华宝消费龙头ETF）、159520（工银瑞信消费龙头ETF）"
+      },
+      "etf_current_warning": "已核对2026年三季报：未再披露汇金等具名持有人份额；达到20%披露线的仅有ETF联接基金或无投资者达到20%，不能据此推回汇金当前余额。2025年末份额不纳入当前合计。总份额下降不等于汇金持仓同比例下降。",
+      "last_named_gross_snapshot": {
+        "as_of": "2025-12-31",
+        "denominator_est_yi": 30951.52772689047,
+        "direct_core_yi": 797.7480350056,
+        "etf_core_yi": 0.0,
+        "total_core_yi": 797.7480350056,
+        "core_ratio_pct": 2.577410853657224,
+        "direct_broad_yi": 931.5317217333001,
+        "etf_broad_yi": 0.0,
+        "total_broad_yi": 931.5317217333001,
+        "broad_ratio_pct": 3.0096469872276836
+      }
+    },
+    "healthcare": {
+      "status": "available",
+      "name": "中证全指医药",
+      "code": "000991",
+      "direct": {
+        "report_date": "2026-09-30",
+        "core_direct_yi": 0.0,
+        "broad_direct_yi": 208.12266546400002,
+        "denominator_est_yi": 24690.04648566293,
+        "core_ratio_pct": 0.0,
+        "broad_ratio_pct": 0.8429415699352901,
+        "core_matched_stocks": 0,
+        "broad_matched_stocks": 25
+      },
+      "direct_peak": {
+        "core": {
+          "report_date": "2018-06-30",
+          "core_direct_yi": 429.96829735660003,
+          "core_ratio_pct": 1.4379624409241296,
+          "denominator_est_yi": 29901.218913636854
+        },
+        "broad": {
+          "report_date": "2018-06-30",
+          "broad_direct_yi": 755.0559008806,
+          "broad_ratio_pct": 2.525167629658892,
+          "denominator_est_yi": 29901.218913636854
+        }
+      },
+      "direct_peak_gap_pp": {
+        "core": -1.4379624409241296,
+        "broad": -1.6822260597236016
+      },
+      "official": {
+        "provider": "CSI",
+        "constituents_as_of": "20261225",
+        "constituent_count": 127,
+        "denominator_anchor_date": "20261225",
+        "official_ffmc_anchor_yuan": 2337569000000.0
+      },
+      "etf": {
+        "status": "not_detected_in_checked_reports",
+        "as_of": "2025-12-31",
+        "core_amount_yi": 0.0,
+        "broad_amount_yi": 0.0,
+        "funds": [],
+        "checked_negative_funds": "159938（广发全指医药ETF）"
+      },
+      "etf_current_warning": "已核对2026年三季报：未再披露汇金等具名持有人份额；达到20%披露线的仅有ETF联接基金或无投资者达到20%，不能据此推回汇金当前余额。2025年末份额不纳入当前合计。总份额下降不等于汇金持仓同比例下降。",
+      "last_named_gross_snapshot": {
+        "as_of": "2025-12-31",
+        "denominator_est_yi": 24799.79190978776,
+        "direct_core_yi": 180.208313988,
+        "etf_core_yi": 0.0,
+        "total_core_yi": 180.208313988,
+        "core_ratio_pct": 0.7266525245192762,
+        "direct_broad_yi": 340.646885881,
+        "etf_broad_yi": 0.0,
+        "total_broad_yi": 340.646885881,
+        "broad_ratio_pct": 1.3735876781553014
+      }
+    }
+  }
+}

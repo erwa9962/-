@@ -19,6 +19,7 @@ import pandas as pd
 
 from .settings import ROOT, email_settings, load_config, load_env
 from .probability import forward_frequencies
+from .national_team import for_index as national_for_index, load_report as load_national_report, render_html as render_national_html, render_text as render_national_text
 
 sys.path.insert(0, str(ROOT / "analysis"))
 import graham_backtest as gb  # noqa: E402
@@ -200,6 +201,7 @@ def render_html(records: list[dict], cfg: dict, as_of: str) -> str:
             abadge = "buy" if a["zone"] == "buy" else "sell" if a["zone"] == "sell" else "middle"
             h.append(f"<tr><td><b>{html.escape(a['label'])}</b></td><td><b>{a['value']:.4f}</b></td><td>{a['buy']:.4f} / {a['sell']:.4f}</td><td><span class='badge {abadge}'>{a['zone_label']}</span></td><td>{a['state_label']}</td><td><b>{a['progress_pct']:.1f}%</b></td><td>年化{_pct(a['hist_cagr'])} · 回撤{_pct(a['hist_mdd'])} · {a['wins']}/{a['round_trips']}盈利</td></tr>")
         h.append("</tbody></table></div>")
+        h.append(render_national_html(r["national"]))
         h.append("<table><thead><tr><th>若现在买入并持有</th><th>历史同估值档上涨</th><th>下跌</th><th>持平</th><th>样本数</th><th>中位净收益</th><th>经验置信度</th></tr></thead><tbody>")
         for z in r["probability"]["horizons"]:
             h.append(f"<tr><td>{html.escape(z['label'])}<br><span class='small'>{z['sessions']}个交易日</span></td><td><b>{_pct(z['p_up'])}</b></td><td>{_pct(z['p_down'])}</td><td>{_pct(z['p_flat'])}</td><td>{z['n']}</td><td>{_pct(z['median_net_return'])}</td><td>{z['confidence']}</td></tr>")
@@ -218,6 +220,7 @@ def render_text(records: list[dict], as_of: str) -> str:
         lines.append(f"{r['name']}({r['code']})｜{r['state_label']}｜{r['zone_label']}｜{r['metric_label']}={r['value']:.4f}｜买线{r['buy']:.4f} 卖线{r['sell']:.4f}｜区间位置{r['progress_pct']:.1f}%")
         for a in r["assessments"]:
             lines.append(f"  {a['label']}：现值{a['value']:.4f}｜买线{a['buy']:.4f} 卖线{a['sell']:.4f}｜{a['zone_label']}｜规则{a['state_label']}｜区间位置{a['progress_pct']:.1f}%｜同源回测年化{_pct(a['hist_cagr'])}、回撤{_pct(a['hist_mdd'])}、{a['wins']}/{a['round_trips']}笔盈利")
+        lines.extend(render_national_text(r["national"]))
         hs = r["probability"]["horizons"]
         lines.append("  " + "；".join(f"{h['label']}上涨{_pct(h['p_up'])}/下跌{_pct(h['p_down'])}/n={h['n']}" for h in hs))
     lines += ["", "仅为历史统计与模型监测，不构成投资建议。详见HTML版。"]
@@ -285,11 +288,14 @@ def main(argv: list[str] | None = None) -> int:
         from . import refresh_live
         print("Refreshing public valuation snapshots and total-return histories..."); refresh_live.main([])
     state = json.loads(STATE_PATH.read_text(encoding="utf-8")) if STATE_PATH.exists() else {"indices": {}}
+    national_report = load_national_report()
     records = []
     for index in cfg["indices"]:
         px, val = load_index(index["id"], offline=args.offline)
         prev = state.get("indices", {}).get(index["id"], {}).get("state")
-        records.append(analyze(index, px, val, cfg, prev))
+        record = analyze(index, px, val, cfg, prev)
+        record["national"] = national_for_index(national_report, index["id"], index["market"])
+        records.append(record)
     as_of = max(r["as_of"] for r in records); today = pd.Timestamp.now(tz="Asia/Shanghai").date().isoformat()
     html_body = render_html(records, cfg, as_of); text_body = render_text(records, as_of)
     REPORTS.mkdir(parents=True, exist_ok=True); html_path = REPORTS / f"daily_{as_of}.html"; atomic_write(html_path, html_body)
