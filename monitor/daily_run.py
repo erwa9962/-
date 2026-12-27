@@ -20,6 +20,7 @@ import pandas as pd
 from .settings import ROOT, email_settings, load_config, load_env
 from .probability import forward_frequencies
 from .national_team import for_index as national_for_index, load_report as load_national_report, render_html as render_national_html, render_text as render_national_text
+from .refresh_national import attach_daily as attach_national_daily
 
 sys.path.insert(0, str(ROOT / "analysis"))
 import graham_backtest as gb  # noqa: E402
@@ -288,7 +289,9 @@ def main(argv: list[str] | None = None) -> int:
         from . import refresh_live
         print("Refreshing public valuation snapshots and total-return histories..."); refresh_live.main([])
     state = json.loads(STATE_PATH.read_text(encoding="utf-8")) if STATE_PATH.exists() else {"indices": {}}
-    national_report = load_national_report()
+    national_report = attach_national_daily(load_national_report(), state.get("national_team_daily"), online=not args.offline)
+    daily_national = {iid: n["daily"] for iid, n in national_report["indices"].items() if n.get("daily")}
+    print(f"National-team daily estimate: {', '.join(iid + '=' + d.get('status', '?') + '/' + str(d.get('as_of', '?')) for iid, d in daily_national.items())}")
     records = []
     for index in cfg["indices"]:
         px, val = load_index(index["id"], offline=args.offline)
@@ -312,6 +315,7 @@ def main(argv: list[str] | None = None) -> int:
     # Snapshot only currently configured indices; removed watchlist entries do
     # not linger in the persisted state file.
     state["indices"] = {r["id"]: {"state": r["state"], "as_of": r["as_of"], "last_event": r["event"], "metric": r["metric"], "value": r["value"]} for r in records}
+    state["national_team_daily"] = daily_national
     state["last_sent_as_of"] = as_of; state["updated_at"] = pd.Timestamp.now(tz="Asia/Shanghai").isoformat()
     atomic_write(STATE_PATH, json.dumps(state, ensure_ascii=False, indent=2)); print("Email sent and state updated."); return 0
 
