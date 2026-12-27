@@ -31,28 +31,28 @@
     "dividend_lowvol": {
       "state": "1",
       "as_of": "2026-12-25",
-      "last_event": "INITIAL",
+      "last_event": "NONE",
       "metric": "graham_index",
       "value": 7.034548674088274
     },
     "consumer_leaders": {
       "state": "1",
       "as_of": "2026-12-25",
-      "last_event": "INITIAL",
+      "last_event": "NONE",
       "metric": "graham_index",
       "value": 3.3451849892316825
     },
     "sp500": {
       "state": "1",
       "as_of": "2026-12-25",
-      "last_event": "INITIAL",
+      "last_event": "NONE",
       "metric": "graham_multiple",
       "value": 2.2765012429896307
     },
     "nasdaq100": {
       "state": "0",
       "as_of": "2026-12-25",
-      "last_event": "INITIAL",
+      "last_event": "NONE",
       "metric": "pb",
       "value": 8.3566
     },
@@ -65,5 +65,5 @@
     }
   },
   "last_sent_as_of": "2026-12-25",
-  "updated_at": "2026-12-26T23:31:30.806955+08:00"
+  "updated_at": "2026-12-27T10:59:46.671116+08:00"
 }
