@@ -62,10 +62,17 @@
       "last_event": "NONE",
       "metric": "graham_multiple",
       "value": 1.8776813597862894
+    },
+    "coal": {
+      "state": "1",
+      "as_of": "2026-12-28",
+      "last_event": "INITIAL",
+      "metric": "graham_index",
+      "value": 3.5563210351655052
     }
   },
   "last_sent_as_of": "2026-12-28",
-  "updated_at": "2026-12-28T19:25:03.376024+08:00",
+  "updated_at": "2026-12-28T19:49:36.924206+08:00",
   "national_team_daily": {
     "csi300": {
       "status": "live",
@@ -83,7 +90,7 @@
       "broad_peak_gap_pp": 0.8268128481465169,
       "priced_stocks": 116,
       "fallback_stocks": 0,
-      "updated_at": "2026-12-28T19:24:39.959373+08:00"
+      "updated_at": "2026-12-28T19:49:16.199661+08:00"
     },
     "chinext": {
       "status": "date_mismatch",
@@ -101,7 +108,7 @@
       "broad_peak_gap_pp": -0.49885776630432255,
       "priced_stocks": 25,
       "fallback_stocks": 0,
-      "updated_at": "2026-12-28T19:24:39.959373+08:00"
+      "updated_at": "2026-12-28T19:49:16.199661+08:00"
     },
     "star50": {
       "status": "live",
@@ -119,7 +126,7 @@
       "broad_peak_gap_pp": -0.14437839311462947,
       "priced_stocks": 11,
       "fallback_stocks": 0,
-      "updated_at": "2026-12-28T19:24:39.959373+08:00"
+      "updated_at": "2026-12-28T19:49:16.199661+08:00"
     },
     "dividend_lowvol": {
       "status": "live",
@@ -137,7 +144,7 @@
       "broad_peak_gap_pp": -6.763816861213233,
       "priced_stocks": 18,
       "fallback_stocks": 0,
-      "updated_at": "2026-12-28T19:24:39.959373+08:00"
+      "updated_at": "2026-12-28T19:49:16.199661+08:00"
     },
     "consumer_leaders": {
       "status": "live",
@@ -155,7 +162,7 @@
       "broad_peak_gap_pp": -2.1369241797560106,
       "priced_stocks": 25,
       "fallback_stocks": 0,
-      "updated_at": "2026-12-28T19:24:39.959373+08:00"
+      "updated_at": "2026-12-28T19:49:16.199661+08:00"
     },
     "healthcare": {
       "status": "live",
@@ -173,7 +180,25 @@
       "broad_peak_gap_pp": -1.6552006733461955,
       "priced_stocks": 25,
       "fallback_stocks": 0,
-      "updated_at": "2026-12-28T19:24:39.959373+08:00"
+      "updated_at": "2026-12-28T19:49:16.199661+08:00"
+    },
+    "coal": {
+      "status": "live",
+      "as_of": "2026-12-28",
+      "quote_date": "2026-12-28",
+      "disclosed_report_date": "2026-09-30",
+      "denominator_yi": 5330.29,
+      "denominator_source": "中证指数官网",
+      "official_cons_num": 31,
+      "core_amount_yi": 254.6835555553,
+      "broad_amount_yi": 277.3784722224,
+      "core_ratio_pct": 4.778043137527226,
+      "broad_ratio_pct": 5.203815781550347,
+      "core_peak_gap_pp": -3.6579402417226836,
+      "broad_peak_gap_pp": -3.9428411065487747,
+      "priced_stocks": 11,
+      "fallback_stocks": 0,
+      "updated_at": "2026-12-28T19:49:16.199661+08:00"
     }
   }
 }
