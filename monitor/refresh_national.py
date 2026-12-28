@@ -23,7 +23,7 @@ from .settings import ROOT
 POSITIONS = ROOT / "data" / "national_team" / "direct_positions.csv"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
 CN_TZ = ZoneInfo("Asia/Shanghai")
-CSI_CODES = {"csi300": "000300", "star50": "000688", "dividend_lowvol": "H30269", "consumer_leaders": "931068", "healthcare": "000991"}
+CSI_CODES = {"csi300": "000300", "star50": "000688", "dividend_lowvol": "H30269", "consumer_leaders": "931068", "healthcare": "000991", "coal": "399998"}
 
 
 def _json(url: str, referer: str, attempts: int = 3) -> dict[str, Any]:

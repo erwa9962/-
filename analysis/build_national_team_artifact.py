@@ -61,7 +61,7 @@ def main():
     with (DATA / "etf_named_holdings.csv").open("w", newline="", encoding="utf-8-sig") as fh:
         w = csv.DictWriter(fh, fieldnames=list(holders[0])); w.writeheader(); w.writerows(holders)
     by_idx = defaultdict(lambda: {"core": 0.0, "broad_extra": 0.0, "funds": []})
-    for iid in ["csi300", "chinext", "star50", "dividend_lowvol", "consumer_leaders", "healthcare"]:
+    for iid in ["csi300", "chinext", "star50", "dividend_lowvol", "consumer_leaders", "healthcare", "coal"]:
         by_idx[iid]  # Keep indices with no identified ETF holdings in the artifact.
     for code, f in FUNDS.items():
         hs = [h for h in holders if h["fund_code"] == code]
@@ -80,7 +80,7 @@ def main():
             "direct_peak": {cal: {k: raw["peaks"][iid][cal][k] for k in ["report_date", f"{cal}_direct_yi", f"{cal}_ratio_pct", "denominator_est_yi"]} for cal in ["core", "broad"]},
             "direct_peak_gap_pp": {cal: cur[f"{cal}_ratio_pct"] - raw["peaks"][iid][cal][f"{cal}_ratio_pct"] for cal in ["core", "broad"]},
             "official": prov,
-            "etf": ({"status": "named_annual_only" if datum["funds"] else "not_detected_in_checked_reports", "as_of": "2025-12-31", "core_amount_yi": core_etf, "broad_amount_yi": broad_etf, "funds": datum["funds"]} | ({"checked_negative_funds": {"dividend_lowvol": "512890（华泰柏瑞红利低波ETF）", "consumer_leaders": "516130（华宝消费龙头ETF）、159520（工银瑞信消费龙头ETF）", "healthcare": "159938（广发全指医药ETF）"}[iid]} if not datum["funds"] else {})),
+            "etf": ({"status": "named_annual_only" if datum["funds"] else "not_detected_in_checked_reports", "as_of": "2025-12-31", "core_amount_yi": core_etf, "broad_amount_yi": broad_etf, "funds": datum["funds"]} | ({"checked_negative_funds": {"dividend_lowvol": "512890（华泰柏瑞红利低波ETF）", "consumer_leaders": "516130（华宝消费龙头ETF）、159520（工银瑞信消费龙头ETF）", "healthcare": "159938（广发全指医药ETF）", "coal": "515220（国泰中证煤炭ETF）"}[iid]} if not datum["funds"] else {})),
             "etf_current_warning": "已核对2026年三季报：未再披露汇金等具名持有人份额；达到20%披露线的仅有ETF联接基金或无投资者达到20%，不能据此推回汇金当前余额。2025年末份额不纳入当前合计。总份额下降不等于汇金持仓同比例下降。",
             "last_named_gross_snapshot": {"as_of": "2025-12-31", "denominator_est_yi": den, "direct_core_yi": dc, "etf_core_yi": core_etf, "total_core_yi": dc + core_etf, "core_ratio_pct": 100 * (dc + core_etf) / den, "direct_broad_yi": db, "etf_broad_yi": broad_etf, "total_broad_yi": db + broad_etf, "broad_ratio_pct": 100 * (db + broad_etf) / den},
         }

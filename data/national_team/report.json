@@ -471,6 +471,67 @@
         "total_broad_yi": 340.646885881,
         "broad_ratio_pct": 1.3735876781553014
       }
+    },
+    "coal": {
+      "status": "available",
+      "name": "中证煤炭",
+      "code": "399998",
+      "direct": {
+        "report_date": "2026-09-30",
+        "core_direct_yi": 236.92927080599998,
+        "broad_direct_yi": 261.0913950726,
+        "denominator_est_yi": 5603.055423457889,
+        "core_ratio_pct": 4.228572678650761,
+        "broad_ratio_pct": 4.659803898771166,
+        "core_matched_stocks": 2,
+        "broad_matched_stocks": 11
+      },
+      "direct_peak": {
+        "core": {
+          "report_date": "2025-06-30",
+          "core_direct_yi": 370.472756566,
+          "core_ratio_pct": 8.43598337924991,
+          "denominator_est_yi": 4391.577601696754
+        },
+        "broad": {
+          "report_date": "2024-12-31",
+          "broad_direct_yi": 466.5449711274,
+          "broad_ratio_pct": 9.146656888099121,
+          "denominator_est_yi": 5100.715778837512
+        }
+      },
+      "direct_peak_gap_pp": {
+        "core": -4.207410700599149,
+        "broad": -4.486852989327955
+      },
+      "official": {
+        "provider": "CSI",
+        "constituents_as_of": "20261228",
+        "constituent_count": 31,
+        "denominator_anchor_date": "20261228",
+        "official_ffmc_anchor_yuan": 533029000000.0
+      },
+      "etf": {
+        "status": "not_detected_in_checked_reports",
+        "as_of": "2025-12-31",
+        "core_amount_yi": 0.0,
+        "broad_amount_yi": 0.0,
+        "funds": [],
+        "checked_negative_funds": "515220（国泰中证煤炭ETF）"
+      },
+      "etf_current_warning": "已核对2026年三季报：未再披露汇金等具名持有人份额；达到20%披露线的仅有ETF联接基金或无投资者达到20%，不能据此推回汇金当前余额。2025年末份额不纳入当前合计。总份额下降不等于汇金持仓同比例下降。",
+      "last_named_gross_snapshot": {
+        "as_of": "2025-12-31",
+        "denominator_est_yi": 4653.580627205625,
+        "direct_core_yi": 377.8362619832,
+        "etf_core_yi": 0.0,
+        "total_core_yi": 377.8362619832,
+        "core_ratio_pct": 8.119258958882218,
+        "direct_broad_yi": 385.81512025669997,
+        "etf_broad_yi": 0.0,
+        "total_broad_yi": 385.81512025669997,
+        "broad_ratio_pct": 8.290715282790181
+      }
     }
   }
 }

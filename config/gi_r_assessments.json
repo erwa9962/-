@@ -36,6 +36,10 @@
     "healthcare": {
       "graham_index": {"metric_label": "GI 格雷厄姆指数", "mode": "raw", "direction": "high_cheap", "buy": 1.2502579787001715, "sell": 0.4650416601721041, "hist_cagr": 0.0693574102007892, "hist_mdd": -0.4080161001163563, "wins": 1, "round_trips": 2},
       "graham_multiple": {"metric_label": "R 价格/格雷厄姆数", "mode": "raw", "direction": "low_cheap", "buy": 1.7652111186053805, "sell": 4.594567397699157, "hist_cagr": 0.1070831611085845, "hist_mdd": -0.2681397214911449, "wins": 2, "round_trips": 2}
+    },
+    "coal": {
+      "graham_index": {"metric_label": "GI 格雷厄姆指数", "mode": "raw", "direction": "high_cheap", "buy": 3.581712718914965, "sell": 2.6677838454637497, "hist_cagr": 0.18051250417675457, "hist_mdd": -0.27834950428859406, "wins": 4, "round_trips": 4},
+      "graham_multiple": {"metric_label": "R 价格/格雷厄姆数", "mode": "raw", "direction": "low_cheap", "buy": 0.6495365455461302, "sell": 0.8896550577696691, "hist_cagr": 0.15875362896482947, "hist_mdd": -0.38047728055426133, "wins": 3, "round_trips": 3}
     }
   }
 }

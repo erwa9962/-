@@ -30,7 +30,7 @@ def save(name: str, raw: bytes) -> None:
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for code in ["000300", "000688", "H30269", "931068", "000991"]:
+    for code in ["000300", "000688", "H30269", "931068", "000991", "399998"]:
         feature = get(f"https://www.csindex.com.cn/csindex-home/indexInfo/index-feature/{code}", "https://www.csindex.com.cn/")
         save(f"feature_{code}.json", feature)
         for kind in ("cons", "closeweight"):

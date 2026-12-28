@@ -25,6 +25,7 @@ INDICES = [
     ("dividend_lowvol", "中证红利低波动", "H30269", "CSI"),
     ("consumer_leaders", "中证消费龙头", "931068", "CSI"),
     ("healthcare", "中证全指医药", "000991", "CSI"),
+    ("coal", "中证煤炭", "399998", "CSI"),
 ]
 CORE = (0, 1, 2)
 BROAD_ADD = (3, 4)

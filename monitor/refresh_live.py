@@ -108,6 +108,7 @@ def refresh_csi_returns(cache_only: bool = True) -> list[dict]:
         ("H00300", "csindex_h00300_daily.json"), ("000688CNY01", "csindex_000688cny01_daily.json"),
         ("931573HKD01", "csindex_931573hkd01_daily.json"), ("H20269", "csindex_h20269_daily.json"),
         ("H21068", "csindex_h21068_daily.json"), ("H00991", "csindex_h00991_daily.json"),
+        ("H20596", "csindex_h20596_daily.json"),
     ]
     status = []
     now_local = datetime.now(); today = now_local.strftime("%Y%m%d"); today_iso = now_local.strftime("%Y-%m-%d")

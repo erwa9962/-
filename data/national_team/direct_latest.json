@@ -131,6 +131,28 @@
       "am_plans_yi": 0.0,
       "legacy_rescue_funds_yi": 0.0,
       "social_pension_other_yi": 208.12266546400002
+    },
+    "coal": {
+      "index_id": "coal",
+      "index_name": "中证煤炭",
+      "index_code": "399998",
+      "report_date": "2026-09-30",
+      "constituents_as_of": "20261228",
+      "denominator_anchor_date": "20261228",
+      "close_date_used": "20260930",
+      "index_close": 2374.0,
+      "denominator_est_yi": 5603.055423457889,
+      "core_direct_yi": 236.92927080599998,
+      "broad_direct_yi": 261.0913950726,
+      "core_ratio_pct": 4.228572678650761,
+      "broad_ratio_pct": 4.659803898771166,
+      "core_matched_stocks": 2,
+      "broad_matched_stocks": 11,
+      "secfin_yi": 236.92927080599998,
+      "huijin_yi": 0.0,
+      "am_plans_yi": 0.0,
+      "legacy_rescue_funds_yi": 0.0,
+      "social_pension_other_yi": 24.1621242666
     }
   },
   "peaks": {
@@ -409,6 +431,52 @@
         "legacy_rescue_funds_yi": 16.144898127,
         "social_pension_other_yi": 308.942705397
       }
+    },
+    "coal": {
+      "core": {
+        "index_id": "coal",
+        "index_name": "中证煤炭",
+        "index_code": "399998",
+        "report_date": "2025-06-30",
+        "constituents_as_of": "20261228",
+        "denominator_anchor_date": "20261228",
+        "close_date_used": "20250630",
+        "index_close": 1860.7,
+        "denominator_est_yi": 4391.577601696754,
+        "core_direct_yi": 370.472756566,
+        "broad_direct_yi": 386.0999309882,
+        "core_ratio_pct": 8.43598337924991,
+        "broad_ratio_pct": 8.79182758467081,
+        "core_matched_stocks": 5,
+        "broad_matched_stocks": 8,
+        "secfin_yi": 315.3431409214,
+        "huijin_yi": 52.549804242600004,
+        "am_plans_yi": 2.579811402,
+        "legacy_rescue_funds_yi": 0.0,
+        "social_pension_other_yi": 15.6271744222
+      },
+      "broad": {
+        "index_id": "coal",
+        "index_name": "中证煤炭",
+        "index_code": "399998",
+        "report_date": "2024-12-31",
+        "constituents_as_of": "20261228",
+        "denominator_anchor_date": "20261228",
+        "close_date_used": "20241231",
+        "index_close": 2161.16,
+        "denominator_est_yi": 5100.715778837512,
+        "core_direct_yi": 405.0272658056,
+        "broad_direct_yi": 466.5449711274,
+        "core_ratio_pct": 7.9405966410837445,
+        "broad_ratio_pct": 9.146656888099121,
+        "core_matched_stocks": 5,
+        "broad_matched_stocks": 13,
+        "secfin_yi": 344.8305056404,
+        "huijin_yi": 57.3126852922,
+        "am_plans_yi": 2.8840748730000003,
+        "legacy_rescue_funds_yi": 0.0,
+        "social_pension_other_yi": 61.5177053218
+      }
     }
   },
   "provenance": {
@@ -453,6 +521,13 @@
       "constituent_count": 127,
       "denominator_anchor_date": "20261225",
       "official_ffmc_anchor_yuan": 2337569000000.0
+    },
+    "coal": {
+      "provider": "CSI",
+      "constituents_as_of": "20261228",
+      "constituent_count": 31,
+      "denominator_anchor_date": "20261228",
+      "official_ffmc_anchor_yuan": 533029000000.0
     }
   }
 }

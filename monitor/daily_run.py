@@ -27,6 +27,7 @@ import graham_backtest as gb  # noqa: E402
 import multi_index_graham as mg  # noqa: E402
 import extended_indices_graham as ex  # noqa: E402
 import new_four_indices as nf  # noqa: E402
+import coal_index_graham as coal  # noqa: E402
 
 
 MONITOR = ROOT / "data" / "monitor"
@@ -117,6 +118,8 @@ def load_index(key: str, offline: bool = False) -> tuple[pd.DataFrame, pd.DataFr
         _, px, val = ex.load_hktech()
     elif key in {"dividend_lowvol", "consumer_leaders", "sp500", "nasdaq100"}:
         px, val, _ = nf.load({"dividend_lowvol": "lowvol", "consumer_leaders": "consumption"}.get(key, key))
+    elif key == "coal":
+        px, val = coal.load()
     else:
         _, px, val = mg.load_index(key)
     if key not in {"hktech", "consumer_leaders"}:

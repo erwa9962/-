@@ -87,6 +87,14 @@
       "buy": 1.7652111186053805, "sell": 4.594567397699157,
       "rule_label": "R≤1.7652买 / ≥4.5946卖", "champion_family": "格雷厄姆数倍数R",
       "note": "买入线很接近2024年低点，阈值仍有敏感性。"
+    },
+    {
+      "id": "coal", "name": "中证煤炭", "code": "399998", "market": "A股",
+      "source": "danjuan", "dj_code": "SZ399998", "tri_code": "H20596", "role": "active",
+      "metric": "graham_index", "metric_label": "格雷厄姆指数GI", "direction": "high_cheap", "mode": "raw",
+      "buy": 3.581712718914965, "sell": 2.6677838454637497,
+      "rule_label": "GI≥3.5817买 / ≤2.6678卖（数值越高越有吸引力）", "champion_family": "GI原始阈值",
+      "note": "约10年周度回测4次往返全部盈利、年化18.05%，但只有4笔且阈值来自全样本优化；前段训练选出的总冠军是PE，样本外略输基准，结果对样本和阈值敏感。"
     }
   ]
 }
