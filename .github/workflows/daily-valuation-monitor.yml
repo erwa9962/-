@@ -2,8 +2,13 @@ name: Daily valuation monitor
 
 on:
   schedule:
+    # GitHub cron is best-effort and can be delayed or dropped. Try three
+    # weekday windows; daily_run sends only once per valuation date.
     # 10:30 UTC = 18:30 Beijing (China has no daylight saving time).
     - cron: "30 10 * * 1-5"
+    # Backup attempts: 19:45 and 21:15 Beijing.
+    - cron: "45 11 * * 1-5"
+    - cron: "15 13 * * 1-5"
   workflow_dispatch:
     inputs:
       dry_run:

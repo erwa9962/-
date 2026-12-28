@@ -306,6 +306,8 @@ def main(argv: list[str] | None = None) -> int:
     print(text_body); print("HTML:", html_path)
     if args.dry_run:
         print("DRY RUN: email not sent; state not changed."); return 0
+    if state.get("last_sent_as_of") == as_of and not args.force_send:
+        print(f"Report for {as_of} was already delivered; scheduled retry skipped. Use --force-send for a deliberate resend."); return 0
     if as_of != today and not args.force_send:
         print(f"All valuation snapshots are stale (latest {as_of}, today {today}); no email sent. Use --force-send to override."); return 0
     new = [r for r in records if r["event"] in ("BUY", "SELL")]
