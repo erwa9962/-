@@ -9,10 +9,12 @@ import socket
 import struct
 import smtplib
 import sys
+import time
 from email.message import EmailMessage
 from email.utils import formataddr, make_msgid
 from pathlib import Path
 from typing import Any
+from urllib.request import Request, urlopen
 
 import numpy as np
 import pandas as pd
@@ -41,6 +43,24 @@ METRICS = ["pe", "pb", "graham_multiple", "graham_index"]
 def atomic_write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + ".tmp"); tmp.write_text(text, encoding="utf-8"); os.replace(tmp, path)
+
+
+def _latest_delivery_state() -> dict[str, Any]:
+    """Read delivery state from latest main, not only this run's fixed checkout SHA.
+
+    Several independent triggers can be queued for the same report. The first
+    one commits state to main; later runs may still have the older event SHA.
+    A cache-busted public raw read prevents those runs from sending duplicates.
+    """
+    repo = os.getenv("GITHUB_REPOSITORY", "erwa9962/-")
+    url = f"https://raw.githubusercontent.com/{repo}/main/state/monitor_state.json?delivery_check={time.time_ns()}"
+    try:
+        with urlopen(Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "valuation-monitor-delivery-guard"}), timeout=15) as resp:
+            data = json.load(resp)
+        return data if isinstance(data, dict) else {}
+    except Exception as exc:
+        print(f"Latest remote delivery state unavailable: {type(exc).__name__}")
+        return {}
 
 
 def _bond_yield_for(date: pd.Timestamp, fallback: float, field: str = "EMM00166466") -> float:
@@ -309,7 +329,9 @@ def main(argv: list[str] | None = None) -> int:
     print(text_body); print("HTML:", html_path)
     if args.dry_run:
         print("DRY RUN: email not sent; state not changed."); return 0
-    if state.get("last_sent_as_of") == as_of and not args.force_send:
+    remote_state = _latest_delivery_state() if not args.offline and not args.force_send else {}
+    sent_as_of = remote_state.get("last_sent_as_of") or state.get("last_sent_as_of")
+    if sent_as_of == as_of and not args.force_send:
         print(f"Report for {as_of} was already delivered; scheduled retry skipped. Use --force-send for a deliberate resend."); return 0
     if as_of != today and not args.force_send:
         print(f"All valuation snapshots are stale (latest {as_of}, today {today}); no email sent. Use --force-send to override."); return 0
@@ -319,6 +341,10 @@ def main(argv: list[str] | None = None) -> int:
     send_email(subject, html_body, text_body, cfg)
     # Snapshot only currently configured indices; removed watchlist entries do
     # not linger in the persisted state file.
+    # Preserve any newer signal baseline already committed by another trigger
+    # for this same valuation date; delivery metadata always advances here.
+    merged_state = dict(remote_state) if remote_state.get("last_sent_as_of") == as_of else dict(state)
+    state = merged_state
     state["indices"] = {r["id"]: {"state": r["state"], "as_of": r["as_of"], "last_event": r["event"], "metric": r["metric"], "value": r["value"]} for r in records}
     state["national_team_daily"] = daily_national
     state["last_sent_as_of"] = as_of; state["updated_at"] = pd.Timestamp.now(tz="Asia/Shanghai").isoformat()
