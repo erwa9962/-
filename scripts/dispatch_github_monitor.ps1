@@ -1,7 +1,8 @@
 param(
     [string]$Repository = "erwa9962/-",
     [string]$Workflow = "daily-valuation-monitor.yml",
-    [string]$Ref = "main"
+    [string]$Ref = "main",
+    [string]$GitPath = ""
 )
 
 # Trigger the cloud workflow at the right local time. GitHub-hosted cron can be
@@ -15,7 +16,18 @@ $stamp = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss zzz")
 $oldPrompt = $env:GIT_TERMINAL_PROMPT
 try {
     $env:GIT_TERMINAL_PROMPT = "0"
-    $credential = @("protocol=https", "host=github.com", "") -join "`n" | git credential fill 2>$null
+    if (-not $GitPath) {
+        $command = Get-Command git.exe -ErrorAction SilentlyContinue
+        if ($command) { $GitPath = $command.Source }
+    }
+    if (-not $GitPath) {
+        # Task Scheduler starts with a smaller PATH than the interactive shell.
+        # GitHub Desktop bundles Git and its already-authorized credential helper.
+        $bundled = Get-ChildItem (Join-Path $env:LOCALAPPDATA "GitHubDesktop\app-*\resources\app\git\cmd\git.exe") -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1
+        if ($bundled) { $GitPath = $bundled.FullName }
+    }
+    if (-not $GitPath -or -not (Test-Path -LiteralPath $GitPath)) { throw "git.exe not found" }
+    $credential = @("protocol=https", "host=github.com", "") -join "`n" | & $GitPath credential fill 2>$null
     $token = (($credential | Where-Object { $_ -match '^password=' }) -replace '^password=', '')
     if (-not $token) { throw "GitHub credential helper returned no token" }
     $headers = @{
