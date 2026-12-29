@@ -2,8 +2,14 @@ name: Daily valuation monitor
 
 on:
   schedule:
-    # GitHub cron is best-effort and can be delayed or dropped. Try three
-    # weekday windows; daily_run sends only once per valuation date.
+    # GitHub cron is best-effort. This repository's hosted schedule has been
+    # observed arriving ~10 hours late, so use two bands. The early-UTC hedge
+    # arrives in the Beijing evening when delayed, and harmlessly skips before
+    # market close when GitHub runs it on time. daily_run sends only once/day.
+    - cron: "20 0 * * 1-5"
+    - cron: "45 1 * * 1-5"
+    - cron: "15 3 * * 1-5"
+    # Normal Beijing windows: 18:30, 19:45 and 21:15 if GitHub runs on time.
     # 10:30 UTC = 18:30 Beijing (China has no daylight saving time).
     - cron: "30 10 * * 1-5"
     # Backup attempts: 19:45 and 21:15 Beijing.

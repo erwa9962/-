@@ -80,7 +80,10 @@ def load_index(key: str) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
                         direction="backward", allow_exact_matches=True).reset_index(drop=True)
     val = pd.merge_asof(val, bonds[["cn_10y"]], left_on="date", right_index=True,
                         direction="backward", allow_exact_matches=True)
-    if len(val) != cfg["expected_weeks"] or val[["pe", "pb", "close", "cn_10y"]].isna().any().any():
+    # expected_weeks is the frozen research minimum, not an upper bound: live
+    # weekly feeds grow by one row each week. Requiring exact equality broke
+    # the first daily report after the 516th observation was appended.
+    if len(val) < cfg["expected_weeks"] or val[["pe", "pb", "close", "cn_10y"]].isna().any().any():
         raise ValueError(f"Unexpected valuation input shape for {key}")
 
     val["eps_ttm"] = val["close"] / val["pe"]

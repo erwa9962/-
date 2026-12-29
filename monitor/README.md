@@ -54,6 +54,14 @@ powershell -ExecutionPolicy Bypass -File scripts/run_monitor.ps1
 
 定时规则为 `30 10 * * 1-5`（UTC），即北京时间周一至周五18:30。GitHub 托管运行器可能排队延迟数分钟；节假日脚本检测到数据日期未更新会跳过发信。每次运行的 HTML/JSON 报告保留为30天可下载 Artifact。
 
+### 防漏发：本机准点触发＋云端宽窗口后备
+
+GitHub 免费 `schedule` 只承诺尽力触发。本仓库已观测到定时事件被延迟约10小时，盘前运行看到的数据仍是前一交易日，因而没有当天邮件。仅增加 GitHub cron 不能保证准点。
+
+Windows 本机安装 `ValueInvestGitHubDispatch` 计划任务：周一至周五本地18:30、18:50、19:30、20:30调用 `scripts/dispatch_github_monitor.ps1`，用已登录的 Git 凭据向 GitHub API 发起 `workflow_dispatch`；脚本不保存或输出令牌。每次 dispatch 后仍由 GitHub Actions 刷新数据、计算并发信。重复触发由云端 `last_sent_as_of` 防重复；该任务要求本机开机且当前 Windows 用户已登录。重新注册可运行 `powershell -ExecutionPolicy Bypass -File scripts/install_github_dispatch_task.ps1`。
+
+云端工作流同时保留准点带（10:30、11:45、13:15 UTC）和早盘前移带（00:20、01:45、03:15 UTC）。后者在GitHub正常准点时因A股尚未收盘而跳过，若再次出现约10小时延迟则落入北京晚间窗口，作为本机不能运行时的后备。
+
 ## 可选：本机 Windows 任务计划
 
 ```powershell
