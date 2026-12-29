@@ -9,17 +9,17 @@
     },
     "csi300": {
       "state": "0",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "last_event": "NONE",
       "metric": "pe",
-      "value": 13.0962
+      "value": 13.1167
     },
     "star50": {
       "state": "0",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "last_event": "NONE",
       "metric": "pb",
-      "value": 6.8919
+      "value": 6.9081
     },
     "hktech": {
       "state": "1",
@@ -30,10 +30,10 @@
     },
     "dividend_lowvol": {
       "state": "1",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "last_event": "NONE",
       "metric": "graham_index",
-      "value": 7.0222817561906465
+      "value": 7.081326184536273
     },
     "consumer_leaders": {
       "state": "1",
@@ -44,38 +44,38 @@
     },
     "sp500": {
       "state": "1",
-      "as_of": "2026-12-25",
+      "as_of": "2026-12-28",
       "last_event": "NONE",
       "metric": "graham_multiple",
-      "value": 2.2765012429896307
+      "value": 2.271098266478137
     },
     "nasdaq100": {
       "state": "0",
-      "as_of": "2026-12-25",
+      "as_of": "2026-12-28",
       "last_event": "NONE",
       "metric": "pb",
-      "value": 8.3566
+      "value": 8.3212
     },
     "healthcare": {
       "state": "1",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "last_event": "NONE",
       "metric": "graham_multiple",
-      "value": 1.8776813597862894
+      "value": 1.87967468320097
     },
     "coal": {
       "state": "1",
-      "as_of": "2026-12-28",
-      "last_event": "INITIAL",
+      "as_of": "2026-12-29",
+      "last_event": "NONE",
       "metric": "graham_index",
-      "value": 3.5563210351655052
+      "value": 3.6164268825200194
     }
   },
-  "last_sent_as_of": "2026-12-28",
-  "updated_at": "2026-12-28T19:49:36.924206+08:00",
+  "last_sent_as_of": "2026-12-29",
+  "updated_at": "2026-12-29T21:07:18.219175+08:00",
   "national_team_daily": {
     "csi300": {
-      "status": "live",
+      "status": "cached",
       "as_of": "2026-12-28",
       "quote_date": "2026-12-28",
       "disclosed_report_date": "2026-09-30",
@@ -90,10 +90,11 @@
       "broad_peak_gap_pp": 0.8268128481465169,
       "priced_stocks": 116,
       "fallback_stocks": 0,
-      "updated_at": "2026-12-28T19:49:16.199661+08:00"
+      "updated_at": "2026-12-28T19:49:16.199661+08:00",
+      "cache_reason": "本次在线刷新未完成，沿用上次成功保存的日度重估。"
     },
     "chinext": {
-      "status": "date_mismatch",
+      "status": "cached",
       "as_of": "2026-12-25",
       "quote_date": "2026-12-28",
       "disclosed_report_date": "2026-09-30",
@@ -108,10 +109,11 @@
       "broad_peak_gap_pp": -0.49885776630432255,
       "priced_stocks": 25,
       "fallback_stocks": 0,
-      "updated_at": "2026-12-28T19:49:16.199661+08:00"
+      "updated_at": "2026-12-28T19:49:16.199661+08:00",
+      "cache_reason": "本次在线刷新未完成，沿用上次成功保存的日度重估。"
     },
     "star50": {
-      "status": "live",
+      "status": "cached",
       "as_of": "2026-12-28",
       "quote_date": "2026-12-28",
       "disclosed_report_date": "2026-09-30",
@@ -126,10 +128,11 @@
       "broad_peak_gap_pp": -0.14437839311462947,
       "priced_stocks": 11,
       "fallback_stocks": 0,
-      "updated_at": "2026-12-28T19:49:16.199661+08:00"
+      "updated_at": "2026-12-28T19:49:16.199661+08:00",
+      "cache_reason": "本次在线刷新未完成，沿用上次成功保存的日度重估。"
     },
     "dividend_lowvol": {
-      "status": "live",
+      "status": "cached",
       "as_of": "2026-12-28",
       "quote_date": "2026-12-28",
       "disclosed_report_date": "2026-09-30",
@@ -144,10 +147,11 @@
       "broad_peak_gap_pp": -6.763816861213233,
       "priced_stocks": 18,
       "fallback_stocks": 0,
-      "updated_at": "2026-12-28T19:49:16.199661+08:00"
+      "updated_at": "2026-12-28T19:49:16.199661+08:00",
+      "cache_reason": "本次在线刷新未完成，沿用上次成功保存的日度重估。"
     },
     "consumer_leaders": {
-      "status": "live",
+      "status": "cached",
       "as_of": "2026-12-28",
       "quote_date": "2026-12-28",
       "disclosed_report_date": "2026-09-30",
@@ -162,10 +166,11 @@
       "broad_peak_gap_pp": -2.1369241797560106,
       "priced_stocks": 25,
       "fallback_stocks": 0,
-      "updated_at": "2026-12-28T19:49:16.199661+08:00"
+      "updated_at": "2026-12-28T19:49:16.199661+08:00",
+      "cache_reason": "本次在线刷新未完成，沿用上次成功保存的日度重估。"
     },
     "healthcare": {
-      "status": "live",
+      "status": "cached",
       "as_of": "2026-12-28",
       "quote_date": "2026-12-28",
       "disclosed_report_date": "2026-09-30",
@@ -180,10 +185,11 @@
       "broad_peak_gap_pp": -1.6552006733461955,
       "priced_stocks": 25,
       "fallback_stocks": 0,
-      "updated_at": "2026-12-28T19:49:16.199661+08:00"
+      "updated_at": "2026-12-28T19:49:16.199661+08:00",
+      "cache_reason": "本次在线刷新未完成，沿用上次成功保存的日度重估。"
     },
     "coal": {
-      "status": "live",
+      "status": "cached",
       "as_of": "2026-12-28",
       "quote_date": "2026-12-28",
       "disclosed_report_date": "2026-09-30",
@@ -198,7 +204,8 @@
       "broad_peak_gap_pp": -3.9428411065487747,
       "priced_stocks": 11,
       "fallback_stocks": 0,
-      "updated_at": "2026-12-28T19:49:16.199661+08:00"
+      "updated_at": "2026-12-28T19:49:16.199661+08:00",
+      "cache_reason": "本次在线刷新未完成，沿用上次成功保存的日度重估。"
     }
   }
 }
