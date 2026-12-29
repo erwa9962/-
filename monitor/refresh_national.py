@@ -84,7 +84,13 @@ def live_daily(report: dict[str, Any], now: datetime | None = None) -> dict[str,
         raise RuntimeError(f"too few live quotes: {len(quotes)}/{len(secids)}")
     out: dict[str, Any] = {}
     for iid in report["indices"]:
-        anchor = _official_anchor(iid, today)
+        try:
+            anchor = _official_anchor(iid, today)
+        except Exception as exc:
+            # One exchange endpoint timing out must not discard fresh estimates
+            # for the other indices; attach_daily fills only this one from cache.
+            print(f"National-team anchor unavailable for {iid}: {type(exc).__name__}: {str(exc)[:140]}")
+            continue
         rows = [p for p in positions if p["index_id"] == iid]
         price_dates = [quotes[p["security_code"]]["date"] for p in rows if quotes.get(p["security_code"], {}).get("date") and (p["core_shares"] or p["broad_shares"])]
         quote_date = Counter(price_dates).most_common(1)[0][0] if price_dates else None
@@ -121,10 +127,11 @@ def attach_daily(report: dict[str, Any], previous: dict[str, Any] | None = None,
         try:
             fresh = live_daily(report)
             for iid, d in fresh.items(): result["indices"][iid]["daily"] = d
-            return result
         except Exception as exc:
             print(f"National-team daily revaluation unavailable: {type(exc).__name__}: {str(exc)[:180]}")
     for iid, base in result["indices"].items():
+        if base.get("daily"):
+            continue
         old = previous.get(iid)
         if old:
             cached = dict(old); cached["status"] = "cached"; cached["cache_reason"] = "本次在线刷新未完成，沿用上次成功保存的日度重估。"
